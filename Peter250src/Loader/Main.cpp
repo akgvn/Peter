@@ -169,19 +169,49 @@ JAZYKINFO JazykInfo[JAZYKNUM] =
 LPCTSTR ProductKey0 = _T("Software\\Gemtree Software\\Peter");
 
 //////////////////////////////////////////////////////////////////////////////
-// inicializační segmenty CRT (konstruktory a destruktory)
+// CRT initialisation segments (constructors and destructors)
 
-typedef void (__cdecl *_PVFV)(void);		// ukazatel na funkci void fnc(void)
-typedef void (*PFV)(void);					// funkce void fnc(void)
+typedef void (__cdecl *_PVFV)(void);		// pointer to a function void fnc(void)
+typedef void (*PFV)(void);					// function void fnc(void)
+
+// --- NOTE(Kerim) ---
+// See: https://learn.microsoft.com/en-us/previous-versions/visualstudio/visual-studio-6.0/aa273898(v=vs.60)
+// See: https://learn.microsoft.com/en-us/cpp/c-runtime-library/crt-initialization?view=msvc-170
+// See: https://learn.microsoft.com/en-us/cpp/preprocessor/init-seg?view=msvc-170
+// 
+// `#pragma data_seg("<whatever>")` puts the subsequent declarations in a section called `<whatever>`.
+// The wording is "data allocated" - apparently that means "initialised".
+// `_PVFV a[1];` wouldn't go in the `.CRT` section.
+// 
+// `$` is a separator, and the string to the right of `$` is used for sorting (from the third link):
+// > // The sections with the same name before the $
+// > // are merged into one section. The order that
+// > // they are merged is determined by sorting
+// > // the characters after the $.
+// 
+// This from the second link makes this pretty clear:
+// 
+// ```
+// .CRT$XCA
+//             __xc_a
+// .CRT$XCU
+//             Pointer to Global Initializer 1
+//             Pointer to Global Initializer 2
+// .CRT$XCZ
+//             __xc_z
+// ```
+// 
+// The following declarations exist (along with the `pragma`s) such that the program can basically access the global initialisers in `InitTerm`.
 
 #pragma data_seg(".CRT$XCA")
-_PVFV	__xc_a[] = { NULL };				// konstruktory C++
+_PVFV	__xc_a[] = { NULL };				// C++ constructors
 #pragma data_seg(".CRT$XCZ")
 _PVFV	__xc_z[] = { NULL };
 
-#pragma data_seg()							// resetování na běžnou datovou sekci
+#pragma data_seg()							// reset to the normal data section
 
-#pragma comment(linker, "/MERGE:.CRT=.data")	// připojení CRT sekcí do datové sekce
+// NOTE(Kerim): Not sure why this is done.
+#pragma comment(linker, "/MERGE:.CRT=.data")	// merge CRT sections into the data section
 
 //////////////////////////////////////////////////////////////////////////////
 // globální proměnné
@@ -376,7 +406,7 @@ unsigned	RandomSeed;					// proměnná pro generátor náhody
 
 
 //////////////////////////////////////////////////////////////////////////////
-// inicializace úseku inicializačních/terminačních funkcí
+// "initialization of the initializer/terminator function section"
 
 void InitTerm(_PVFV* beg, _PVFV* end)
 {
@@ -643,7 +673,7 @@ ACPSET:
 // inicializace obsluhy ploch
 	InitMap();
 
-// inicializace globálních objektů
+// "initialization of global objects"
 	InitTerm(__xc_a, __xc_z);
 
 // načtení jména tohoto programu
