@@ -38,6 +38,7 @@ struct BootstrapGlobals
 #ifdef _MT
 	CRITICAL_SECTION ExitCriticalSection; // serialises shutdown
 #endif
+	HANDLE hHeap; // private heap
 };
 
 extern BootstrapGlobals gBootstrapGlobals;

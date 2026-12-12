@@ -81,8 +81,6 @@ typedef struct REGION_
 /////////////////////////////////////////////////////////////////////////////
 // proměnné
 
-static	HANDLE	hHeap = NULL;			// handle haldy
-
 bool MemoryOK = false;					// příznak platného správce paměti
 
 // obsluha regionů
@@ -121,7 +119,7 @@ static void DelRegion();						// zrušení rezervního regionu
 
 
 /////////////////////////////////////////////////////////////////////////////
-// inicializace správce paměti (TRUE=inicializace OK)
+// initialise the memory manager; return true on success
 
 bool MemInit()
 {
@@ -135,16 +133,16 @@ bool MemInit()
 	ASSERT(FALSE == 0);
 #pragma warning ( default: 4127)				// hlášení - konstantní podmínka
 
-// funkce může být volána jen jednou
-	ASSERT(hHeap == NULL);
-	if (hHeap != NULL) return true;
+	// initialise the heap only once
+	ASSERT(gBootstrapGlobals.hHeap == NULL);
+	if (gBootstrapGlobals.hHeap != NULL) return true;
 
-// vytvoření haldy
-	hHeap = ::HeapCreate(HEAPSERIALIZE, PAGESIZE, 0);
-	if (hHeap == NULL) return false;
+	// create the private heap
+	gBootstrapGlobals.hHeap = ::HeapCreate(HEAPSERIALIZE, PAGESIZE, 0);
+	if (gBootstrapGlobals.hHeap == NULL) return false;
 
-// vytvoření bufferu příznaků použití regionů
-	UsedRegion = (char*) ::HeapAlloc(hHeap, HEAP_ZERO_MEMORY | HEAPSERIALIZE, MAXREGS);
+	// allocate the region usage flags
+	UsedRegion = (char*) ::HeapAlloc(gBootstrapGlobals.hHeap, HEAP_ZERO_MEMORY | HEAPSERIALIZE, MAXREGS);
 	if (UsedRegion == NULL) return false;
 
 // inicializace uzamykání přístupu k paměti
@@ -159,19 +157,18 @@ bool MemInit()
 
 
 /////////////////////////////////////////////////////////////////////////////
-// ukončení správce paměti
+// shut down the memory manager
 
 void MemTerm()
 {
 	MemoryOK = false;
 
-// kontrola, zda je správce paměti již ukončen
-	ASSERT(hHeap != NULL);
-	if (hHeap == NULL) return;
+	// check whether the heap has already been destroyed
+	ASSERT(gBootstrapGlobals.hHeap != NULL);
+	if (gBootstrapGlobals.hHeap == NULL) return;
 
-// uvolnění haldy
-	::HeapDestroy(hHeap);
-	hHeap = NULL;
+	::HeapDestroy(gBootstrapGlobals.hHeap);
+	gBootstrapGlobals.hHeap = NULL;
 
 // uvolnění uzamykání přístupu k paměti
 #ifdef _MT
@@ -228,10 +225,10 @@ void* _fastcall MemGet(int size)
 #endif
 	}
 
-// přidělení bloku z haldy, pokud nebyl blok přidělen
+	// fall back to the private heap
 	if (result == NULL)
 	{
-		result = ::HeapAlloc(hHeap, HEAPSERIALIZE, (size + 0xff) & ~0xff);
+		result = ::HeapAlloc(gBootstrapGlobals.hHeap, HEAPSERIALIZE, (size + 0xff) & ~0xff);
 	}
 
 	if (result == NULL) MemErr();	// chyba paměti
@@ -248,10 +245,10 @@ void _fastcall MemFree(void* adr)
 // adresa NULL se ignoruje
 	if (adr == NULL) return;
 
-// neleží-li ve vlastním regionu, uvolnění pomocí haldy (ještě není nutné uzamknutí!)
+	// free blocks outside managed regions directly, without the allocator lock
 	if (!UsedRegion[(DWORD)adr/REGSIZE])
 	{
-		::HeapFree(hHeap, HEAPSERIALIZE, adr);
+		::HeapFree(gBootstrapGlobals.hHeap, HEAPSERIALIZE, adr);
 		return;
 	}
 
@@ -371,10 +368,10 @@ void* _fastcall MemSize(void* adr, int size)
 		}
 	}
 
-// přenesení bloku z haldy do malých bloků
+	// move a heap allocation into the small-block allocator
 	if (size <= PAGESIZE/2)
 	{
-		oldsize = (int)::HeapSize(hHeap, HEAPSERIALIZE, adr);
+		oldsize = (int)::HeapSize(gBootstrapGlobals.hHeap, HEAPSERIALIZE, adr);
 		if (oldsize == -1)
 		{
 			MemErr();
@@ -393,13 +390,13 @@ void* _fastcall MemSize(void* adr, int size)
 			{
 				MemCopy(newadr, adr, size);
 			}
-			::HeapFree(hHeap, HEAPSERIALIZE, adr);
+			::HeapFree(gBootstrapGlobals.hHeap, HEAPSERIALIZE, adr);
 		}
 		return newadr;
 	}
 
-// realokace bloku v haldě
-	newadr = ::HeapReAlloc(hHeap, HEAPSERIALIZE, adr, (size + 0xff) & ~0xff);
+	// resize the block on the heap
+	newadr = ::HeapReAlloc(gBootstrapGlobals.hHeap, HEAPSERIALIZE, adr, (size + 0xff) & ~0xff);
 	if (newadr == NULL) MemErr();	// chyba paměti
 	return newadr;
 }
