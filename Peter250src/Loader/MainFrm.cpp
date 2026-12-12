@@ -956,15 +956,15 @@ bool StartVideoMode()
 			FullScreenHeight = item->Height;
 			FullScreenBits = item->Bits;
 
-// úschova parametrů videomódu
-			ScreenWidth = item->Width;
+			// save the display mode
+			gBootstrapGlobals.ScreenWidth = item->Width;
 			ScreenHeight = item->Height;
-			ScreenWidth0 = ScreenWidth;
+			ScreenWidth0 = gBootstrapGlobals.ScreenWidth;
 			ScreenHeight0 = ScreenHeight;
 			ScreenBits = item->Bits;
 
-// korekce pozice okna
-			::SetWindowPos(MainFrame, HWND_TOPMOST, 0, 0, ScreenWidth, ScreenHeight,
+			// fit the window to the display
+			::SetWindowPos(MainFrame, HWND_TOPMOST, 0, 0, gBootstrapGlobals.ScreenWidth, ScreenHeight,
 					SWP_DRAWFRAME | SWP_FRAMECHANGED | SWP_NOCOPYBITS | SWP_SHOWWINDOW);
 
 // zapnutí kurzoru myši
@@ -2333,10 +2333,10 @@ void InitClientRect(WINITEM* item)
 	if (item == &Win[0])
 	{
 
-// souřadnice pro DirectDraw
+		// use the full display dimensions for DirectDraw
 		if (FullScreen)
 		{
-			ClientWidth = ScreenWidth;
+			ClientWidth = gBootstrapGlobals.ScreenWidth;
 			ClientHeight = ScreenHeight;
 			item->ClientWidth = ClientWidth;
 			item->ClientHeight = ClientHeight;

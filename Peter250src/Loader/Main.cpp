@@ -215,7 +215,6 @@ _PVFV	__xc_z[] = { NULL };
 // globální proměnné
 
 CString		CommandLine;				// příkazový řádek
-int			ScreenWidth;				// šířka klientské oblasti displeje (též v režimu DirectDraw)
 int			ScreenHeight;				// výška klientské oblasti displeje (též v režimu DirectDraw)
 int			ScreenWidth0;				// šířka videomódu displeje
 int			ScreenHeight0;				// výška videomódu displeje
@@ -473,11 +472,11 @@ void InitKeyb()
 }
 
 //////////////////////////////////////////////////////////////////////////////
-// aktualizace informací o obrazovce (není-li celoobrazovkový mód)
+// refresh display information outside full-screen mode
 
 void AktDispInfo0()
 {
-	ScreenWidth = ::GetSystemMetrics(SM_CXFULLSCREEN);
+	gBootstrapGlobals.ScreenWidth = ::GetSystemMetrics(SM_CXFULLSCREEN);
 	ScreenHeight = ::GetSystemMetrics(SM_CYFULLSCREEN);
 	ScreenWidth0 = ::GetSystemMetrics(SM_CXSCREEN);
 	ScreenHeight0 = ::GetSystemMetrics(SM_CYSCREEN);
@@ -621,9 +620,9 @@ ACPSET:
 	// remember the foreground window
 	gBootstrapGlobals.PrevWindow = ::GetForegroundWindow();
 
-// inicializace informací o displeji
+	// initialise display information and centre the main window
 	AktDispInfo();
-	MainFrameX = ScreenWidth/2;
+	MainFrameX = gBootstrapGlobals.ScreenWidth/2;
 	MainFrameY = ScreenHeight/2;
 
 // inicializace uzamykání ukončení programu

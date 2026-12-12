@@ -28,6 +28,7 @@ struct BootstrapGlobals
 	HINSTANCE KernLibrary; // KERNEL32.DLL module handle
 	GETDISKFREESPACEEX pGetDiskFreeSpaceEx; // NULL if unavailable
 	HWND PrevWindow; // previously active window
+	int ScreenWidth; // display client width, including DirectDraw mode
 };
 
 extern BootstrapGlobals gBootstrapGlobals;
