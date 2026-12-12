@@ -9,6 +9,7 @@
 // Probably to be moved into `GlobalContext` once I confirm behaviour correctness.
 struct BootstrapGlobals
 {
+	int VerzeOS; // system version
 };
 
 extern BootstrapGlobals gBootstrapGlobals;

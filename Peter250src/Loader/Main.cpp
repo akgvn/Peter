@@ -220,7 +220,6 @@ _PVFV	__xc_z[] = { NULL };
 // globální proměnné
 
 CString		CommandLine;				// příkazový řádek
-int			VerzeOS;					// verze systému
 OSVERSIONINFO	OSVersionInfo;			// informace o systému
 HINSTANCE	hInstance = NULL;			// instance programu
 int			ScreenWidth;				// šířka klientské oblasti displeje (též v režimu DirectDraw)
@@ -512,8 +511,8 @@ void AktDispInfo()
 
 void WinMainCRTStartup()
 {
-// úschova verze systému
-	VerzeOS = (int)::GetVersion();
+	// save the system version
+	gBootstrapGlobals.VerzeOS = (int)::GetVersion();
 	OSVersionInfo.dwOSVersionInfoSize = sizeof(OSVERSIONINFO);
 	::GetVersionEx(&OSVersionInfo);
 
@@ -649,11 +648,11 @@ ACPSET:
 		Exit(EXITCODE_MEMERR);
 	}
 
-// příprava časovače
-	if (VerzeOS > 0) 
-		TimerConst = 60;			// časovač pro NT
+	// timer setup
+	if (gBootstrapGlobals.VerzeOS > 0)
+		TimerConst = 60;			// timer for (Windows) NT
 	else
-		TimerConst = 30;			// časovač pro 95
+		TimerConst = 30;			// timer for (Windows) 95
 
 // inicializace generátoru náhory
 	SYSTEMTIME systime;
@@ -1142,7 +1141,7 @@ DWORD Exec(CString command, BOOL wait)
 		int len = ::GetWindowsDirectory(buf, 1024);
 		CString windir(buf, len);
 
-		if (VerzeOS > 0)					// NT
+		if (gBootstrapGlobals.VerzeOS > 0)	// NT
 		{
 
 			command = windir + _T("\\system32\\cmd.exe /c") + command;
