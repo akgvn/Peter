@@ -222,7 +222,6 @@ int			ScreenHeight0;				// výška videomódu displeje
 int			ScreenBits;					// počet bitů na bod obrazovky
 int			TimerConst;					// konstanta pro časovač (pro 55 ms)
 
-HINSTANCE	KernLibrary = NULL;			// handle modulu KERNEL32.DLL
 
 DWORD		ReturnCode = EXITCODE_OK;	// návratový kód (pro operaci OK)
 
@@ -608,16 +607,16 @@ ACPSET:
 		(LOWORD(gBootstrapGlobals.OSVersionInfo.dwBuildNumber) > 1000)) ||
 		(gBootstrapGlobals.OSVersionInfo.dwPlatformId == VER_PLATFORM_WIN32_NT))
 	{
-		KernLibrary = ::LoadLibrary(_T("KERNEL32.DLL"));
+		gBootstrapGlobals.KernLibrary = ::LoadLibrary(_T("KERNEL32.DLL"));
 
-		if (KernLibrary != NULL)
+		if (gBootstrapGlobals.KernLibrary != NULL)
 		{
 #ifdef _UNICODE
 			pGetDiskFreeSpaceEx = (GETDISKFREESPACEEX)
-				::GetProcAddress(KernLibrary,	"GetDiskFreeSpaceExW");
+				::GetProcAddress(gBootstrapGlobals.KernLibrary, "GetDiskFreeSpaceExW");
 #else
 			pGetDiskFreeSpaceEx = (GETDISKFREESPACEEX)
-				::GetProcAddress(KernLibrary,	"GetDiskFreeSpaceExA");
+				::GetProcAddress(gBootstrapGlobals.KernLibrary, "GetDiskFreeSpaceExA");
 #endif
 		}
 	}
@@ -931,9 +930,9 @@ void Exit(DWORD code)
 #endif // _MINI
 // --------------------- konec vypnutí pro MINI verzi -------------------
 
-	if (KernLibrary != NULL)
+	if (gBootstrapGlobals.KernLibrary != NULL)
 	{
-		::FreeLibrary(KernLibrary);
+		::FreeLibrary(gBootstrapGlobals.KernLibrary);
 	}
 
 // ukončení správce paměti

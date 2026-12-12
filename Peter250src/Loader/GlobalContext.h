@@ -25,6 +25,7 @@ struct BootstrapGlobals
 	OSVERSIONINFO OSVersionInfo; // detailed Windows version information
 	HINSTANCE hInstance; // executable instance
 	int JazykDefImp; // fallback language for imports
+	HINSTANCE KernLibrary; // KERNEL32.DLL module handle
 };
 
 extern BootstrapGlobals gBootstrapGlobals;
