@@ -7404,7 +7404,7 @@ void FMouseCursor()
 
 	if ((x >= x1) && (x < x2) && (y >= y1) && (y < y2))
 	{
-		if (FullScreen && (reg->Cursor == EmptyIconData.Cursor))
+		if (FullScreen && (reg->Cursor == gBootstrapGlobals.EmptyIconData.Cursor))
 		{
 			::SetCursor(CurArrow2);
 		}
@@ -7455,7 +7455,7 @@ BOOL OnSetCursor(int x, int y)
 			(y0 >= reg->y1) &&
 			(y0 < reg->y2))
 		{
-			if (reg->Cursor == EmptyIconData.Cursor)
+			if (reg->Cursor == gBootstrapGlobals.EmptyIconData.Cursor)
 			{
 				if (FullScreen)
 				{

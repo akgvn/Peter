@@ -6,22 +6,7 @@
 \***************************************************************************/
 
 
-/////////////////////////////////////////////////////////////////////////////
-// struktura záhlaví ikony - 24 bajtů
-
-typedef struct ICONDATA_
-{
-	long	Refer;					// (4) čítač referencí na ikonu
-	long	Param;					// (4) parametry (průhlednost ikony)
-	HICON	HIcon;					// (4) handle ikony Windows (NULL = nevytvořena)
-	HCURSOR	Cursor;					// (4) handle kurzoru myši (NULL = nevytvořen)
-	long	res;					// (4) ...rezerva pro zarovnání
-	BYTE*	Data;					// (4) ukazatel na data ikony
-} ICONDATA;
-
-#define SIZEOFICONDATA	(5*sizeof(long) + sizeof(BYTE*)) // velikost záhlaví
-
-extern ICONDATA EmptyIconData;		// data prázdné ikony (kurzor myši = implicitní šipka)
+#define SIZEOFICONDATA	(5*sizeof(long) + sizeof(BYTE*)) // icon header size
 
 
 /////////////////////////////////////////////////////////////////////////////
@@ -121,9 +106,9 @@ public:
 // vyprázdnění ikony (uvolnění dat)
 	void Empty();
 
-// test, zda je ikona prázdná
-	inline BOOL IsEmpty() { return ((DWORD)pData == (DWORD)&EmptyIconData); };
-	inline BOOL IsNotEmpty() { return ((DWORD)pData != (DWORD)&EmptyIconData); };
+	// test for the shared empty icon
+	inline BOOL IsEmpty() { return pData == &gBootstrapGlobals.EmptyIconData; };
+	inline BOOL IsNotEmpty() { return pData != &gBootstrapGlobals.EmptyIconData; };
 
 // vytvoření nové ikony (připraveno k zápisu, data jsou náhodná)
 	void New();

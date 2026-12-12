@@ -514,7 +514,7 @@ bool MainFrameCreate()
 	// load the mouse cursors
 	CurArrow = ::LoadCursor(0, MAKEINTRESOURCE(IDC_ARROW)); ASSERT(CurArrow != NULL);
 	CurArrow2 = ::LoadCursor(gBootstrapGlobals.hInstance, MAKEINTRESOURCE(IDC_ARROW2)); ASSERT(CurArrow2 != NULL);
-	EmptyIconData.Cursor = CurArrow;
+	gBootstrapGlobals.EmptyIconData.Cursor = CurArrow;
 
 // aktualizace klientské oblasti
 	InitClientRect(&Win[0]);

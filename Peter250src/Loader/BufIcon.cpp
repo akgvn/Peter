@@ -9,17 +9,11 @@
 
 
 /////////////////////////////////////////////////////////////////////////////
-// inicializační prázdná ikona (modifikuje se počet referencí!) (viz MAIN.CPP)
-
-ICONDATA	EmptyIconData		= { 1, PicParamNone, NULL, NULL, 0, NULL};
-
-
-/////////////////////////////////////////////////////////////////////////////
-// konstruktor a destruktor
+// constructor and destructor
 
 CIcon::CIcon() 
 { 
-	Attach(&EmptyIconData); 
+	Attach(&gBootstrapGlobals.EmptyIconData);
 };
 
 CIcon::CIcon(const CIcon& src) 
@@ -33,11 +27,11 @@ CIcon::~CIcon()
 };
 
 /////////////////////////////////////////////////////////////////////////////
-// statický konstruktor a destruktor
+// explicit initialisation and cleanup
 
 void CIcon::Init()
 { 
-	Attach(&EmptyIconData); 
+	Attach(&gBootstrapGlobals.EmptyIconData);
 };
 
 void CIcon::Init(ICONDATA* data)
@@ -230,7 +224,7 @@ void CIcon::CopyWrite()
 void CIcon::Empty()
 { 
 	Detach(); 
-	Attach(&EmptyIconData); 
+	Attach(&gBootstrapGlobals.EmptyIconData);
 }
 
 

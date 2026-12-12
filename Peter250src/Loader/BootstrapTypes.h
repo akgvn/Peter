@@ -63,3 +63,13 @@ typedef struct MODUL_
 	PAGE_* ResPage; // spare page, or NULL
 	long Size; // bytes per item
 } MODUL;
+
+typedef struct ICONDATA_
+{
+	long Refer; // reference count
+	long Param; // transparency flags
+	HICON HIcon; // Windows icon, or NULL
+	HCURSOR Cursor; // mouse cursor, or NULL
+	long res; // alignment padding
+	BYTE* Data; // icon pixels
+} ICONDATA;

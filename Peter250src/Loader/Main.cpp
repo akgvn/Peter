@@ -176,6 +176,7 @@ BootstrapGlobals gBootstrapGlobals =
 		{ NULL, NULL, 0x2000 },
 		{ NULL, NULL, 0x4000 }
 	},
+	{ 1, PicParamNone, NULL, NULL, 0, NULL }, // EmptyIconData
 };
 
 LPCTSTR ProductKey0 = _T("Software\\Gemtree Software\\Peter");
@@ -650,9 +651,9 @@ ACPSET:
 // inicializace koprocesoru
 	FPUDouble();
 
-// inicializace dat prázdné ikony
-	EmptyIconData.Data = (BYTE*)MemGet(ICONSIZE);
-	MemFill(EmptyIconData.Data, ICONSIZE, BackCol);
+	// allocate and clear the shared empty icon
+	gBootstrapGlobals.EmptyIconData.Data = (BYTE*)MemGet(ICONSIZE);
+	MemFill(gBootstrapGlobals.EmptyIconData.Data, ICONSIZE, BackCol);
 	EmptyPictureData.Data = (BYTE*)MemGet(ICONSIZE);
 	MemFill(EmptyPictureData.Data, ICONSIZE, BackCol);
 
