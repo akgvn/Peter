@@ -1015,8 +1015,8 @@ void FSetMap()
 				wp.length = sizeof(WINDOWPLACEMENT);
 				::GetWindowPlacement(MainFrame, &wp);
 
-// současný střed okna
-				MainFrameX = (wp.rcNormalPosition.left + wp.rcNormalPosition.right)/2;
+				// save the current window centre
+				gBootstrapGlobals.MainFrameX = (wp.rcNormalPosition.left + wp.rcNormalPosition.right)/2;
 				MainFrameY = (wp.rcNormalPosition.top + wp.rcNormalPosition.bottom)/2;
 
 // nastavení nových parametrů okna

@@ -618,7 +618,7 @@ ACPSET:
 
 	// initialise display information and centre the main window
 	AktDispInfo();
-	MainFrameX = gBootstrapGlobals.ScreenWidth/2;
+	gBootstrapGlobals.MainFrameX = gBootstrapGlobals.ScreenWidth/2;
 	MainFrameY = gBootstrapGlobals.ScreenHeight/2;
 
 // inicializace uzamykání ukončení programu

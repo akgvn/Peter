@@ -470,7 +470,6 @@ extern	int			MainFrameStyle;			// styl okna
 extern	bool		MainFrameVisible;		// hlavní okno zobrazeno
 extern	HWND		StatusBar;				// stavová lišta
 
-extern	int			MainFrameX;				// souřadnice X středu hlavního okna
 extern	int			MainFrameY;				// souřadnice Y středu hlavního okna
 
 extern	bool		ReqClose;				// požadavek uzavření okna od uživatele
