@@ -3,7 +3,10 @@
 #define INITGUID
 #include "Main.h"
 
-BootstrapGlobals gBootstrapGlobals;
+BootstrapGlobals gBootstrapGlobals =
+{
+	DEFAULT_CHARSET, // DefCharSet
+};
 
 //////////////////////////////////////////////////////////////////////////////
 // sekce programu Petříka
@@ -21,7 +24,6 @@ char DATAsize[] =									// buffer importů od překladače
 // definice jazyků
 
 int		JazykDef = JAZYKENG;			// implicitní jazyk
-DWORD	DefCharSet = DEFAULT_CHARSET;	// implicitní znaková sada fontů podle systému
 
 int		JazykDefImp = 0;				// implicitní importovaný jazyk
 
@@ -516,29 +518,29 @@ void WinMainCRTStartup()
 	// get the executable instance handle
 	gBootstrapGlobals.hInstance = ::GetModuleHandle(NULL);
 
-// detekce implicitní znakové sady
+	// detect the default system character set
 	int acp = ::GetACP();
 
 	switch (acp)
 	{
 	case 1250:
-		DefCharSet = EASTEUROPE_CHARSET;
+		gBootstrapGlobals.DefCharSet = EASTEUROPE_CHARSET;
 		goto ACPSET;
 
 	case 1251:
-		DefCharSet = RUSSIAN_CHARSET;
+		gBootstrapGlobals.DefCharSet = RUSSIAN_CHARSET;
 		break;
 
 	case 1252:
-		DefCharSet = ANSI_CHARSET;
+		gBootstrapGlobals.DefCharSet = ANSI_CHARSET;
 		break;
 
 	case 1253:
-		DefCharSet = GREEK_CHARSET;
+		gBootstrapGlobals.DefCharSet = GREEK_CHARSET;
 		goto ACPSET;
 
 	case 1254:
-		DefCharSet = TURKISH_CHARSET;
+		gBootstrapGlobals.DefCharSet = TURKISH_CHARSET;
 		goto ACPSET;
 
 	case 1255:
@@ -546,14 +548,14 @@ void WinMainCRTStartup()
 		break;
 
 	case 1256:
-		DefCharSet = ARABIC_CHARSET;
+		gBootstrapGlobals.DefCharSet = ARABIC_CHARSET;
 ACPSET:
 		JazykInfo[JAZYKENG].CodePage = acp;
-		JazykInfo[JAZYKENG].CharSet = DefCharSet;
+		JazykInfo[JAZYKENG].CharSet = gBootstrapGlobals.DefCharSet;
 		break;
 
 	case 1257:
-		DefCharSet = BALTIC_CHARSET;
+		gBootstrapGlobals.DefCharSet = BALTIC_CHARSET;
 		break;
 
 	case 1258:
@@ -561,7 +563,7 @@ ACPSET:
 		break;
 
 	default:
-		DefCharSet = DEFAULT_CHARSET;
+		gBootstrapGlobals.DefCharSet = DEFAULT_CHARSET;
 	}
 
 // zjištění aktuálního jazyku

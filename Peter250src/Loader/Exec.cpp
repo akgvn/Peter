@@ -2759,9 +2759,9 @@ void WindowNew(int typ, int styl)
 
 HFONT GetFont(bool bold, bool italic, bool underline, bool strikeout, bool serif, bool fixed, int height, double width, double angle)
 {
-// sada znaků
+	// use the default character set when it matches the system
 	DWORD charset = CharSet;
-	if (charset == DefCharSet) charset = DEFAULT_CHARSET;
+	if (charset == gBootstrapGlobals.DefCharSet) charset = DEFAULT_CHARSET;
 
 // korekce výšky
 	if (height < 0) height = -height;

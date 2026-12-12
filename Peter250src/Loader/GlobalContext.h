@@ -11,6 +11,9 @@
 // Probably to be moved into `GlobalContext` once I confirm behaviour correctness.
 struct BootstrapGlobals
 {
+	DWORD DefCharSet; // default system font character set
+
+	// Remaining fields start at zero.
 	int VerzeOS; // system version
 	OSVERSIONINFO OSVersionInfo; // detailed Windows version information
 	HINSTANCE hInstance; // executable instance

@@ -267,7 +267,6 @@ typedef struct JAZYKINFO_
 } JAZYKINFO;
 
 extern	int		JazykDef;				// implicitní jazyk
-extern	DWORD	DefCharSet;				// implicitní znaková sada fontů podle systému
 
 extern	int		JazykDefImp;			// implicitní importovaný jazyk
 
