@@ -102,3 +102,5 @@ typedef struct PICTUREDATA_
 	long res; // alignment padding
 #endif
 } PICTUREDATA;
+
+struct SPRITEDATA_;

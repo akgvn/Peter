@@ -668,7 +668,7 @@ ACPSET:
 	gBootstrapGlobals.EmptyPictureData.Data = (BYTE*)MemGet(ICONSIZE);
 	MemFill(gBootstrapGlobals.EmptyPictureData.Data, ICONSIZE, BackCol);
 
-// inicializace obsluhy sprajtů
+	// initialise the shared empty sprite
 	InitSprite();
 
 // inicializace obsluhy ploch

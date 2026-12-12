@@ -50,6 +50,7 @@ struct BootstrapGlobals
 	bool MemoryOK; // memory manager is ready
 	int TimerConst; // window timer interval in milliseconds
 	unsigned RandomSeed; // random number generator state
+	SPRITEDATA_* EmptySpriteData; // shared empty sprite
 };
 
 extern BootstrapGlobals gBootstrapGlobals;

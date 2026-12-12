@@ -9,31 +9,27 @@
 
 
 /////////////////////////////////////////////////////////////////////////////
-// inicializační prázdný sprajt (modifikuje se počet referencí!)
-
-SPRITEDATA*	EmptySpriteData = NULL;
-
-/////////////////////////////////////////////////////////////////////////////
-// statická inicializace sprajtů (při chybě paměti vrací FALSE)
+// initialise the shared empty sprite; return FALSE on allocation failure
 
 BOOL InitSprite()
 {
-	EmptySpriteData = (SPRITEDATA*)MemGet(sizeof(CPicture) + SIZEOFSPRITEDATA);
-	if (EmptySpriteData == NULL) return FALSE;
-	EmptySpriteData->Refer = 1;		// počet referencí
-	EmptySpriteData->Faze = 1;		// počet fází
-	EmptySpriteData->Smer = 1;		// počet směrů
-	EmptySpriteData->Klid = 1;		// počet klidových fází
-	EmptySpriteData->Delay = SPRITEDEFDELAY; // prodleva mezi fázemi
-	EmptySpriteData->Level = SPRITEDEFLEVEL; // hladina k překreslování
-	EmptySpriteData->Kroku = SPRITEDEFKROKU; // počet fází na jednotku
-	EmptySpriteData->Data[0].Init(); // inicializace obrázku (velikost ICONSIZE)
+	SPRITEDATA* sprite = (SPRITEDATA*)MemGet(sizeof(CPicture) + SIZEOFSPRITEDATA);
+	gBootstrapGlobals.EmptySpriteData = sprite;
+	if (sprite == NULL) return FALSE;
+	sprite->Refer = 1; // reference count
+	sprite->Faze = 1; // frame count
+	sprite->Smer = 1; // direction count
+	sprite->Klid = 1; // idle frames
+	sprite->Delay = SPRITEDEFDELAY; // delay between frames
+	sprite->Level = SPRITEDEFLEVEL; // drawing layer
+	sprite->Kroku = SPRITEDEFKROKU; // frames per unit of distance
+	sprite->Data[0].Init(); // attach the icon-sized empty picture
 	return TRUE;
 }
 
 
 /////////////////////////////////////////////////////////////////////////////
-// konstruktor a destruktor
+// constructor and destructor
 
 CSprite::CSprite() 
 { 
@@ -62,7 +58,7 @@ CSprite::CSprite()
 	m_FazeNext = -1;
 	m_Status = -1;
 
-	Attach(EmptySpriteData); 
+	Attach(gBootstrapGlobals.EmptySpriteData);
 };
 
 CSprite::CSprite(const CSprite& src) 
@@ -132,7 +128,7 @@ CSprite::~CSprite()
 
 
 /////////////////////////////////////////////////////////////////////////////
-// statický konstruktor a destruktor
+// explicit initialisation and cleanup
 
 void CSprite::Init()
 { 
@@ -161,7 +157,7 @@ void CSprite::Init()
 	m_FazeNext = -1;
 	m_Status = -1;
 
-	Attach(EmptySpriteData); 
+	Attach(gBootstrapGlobals.EmptySpriteData);
 };
 
 void CSprite::Init(SPRITEDATA* data)
@@ -349,7 +345,7 @@ void CSprite::ReSize(int klid, int pohyb, int smer)
 
 
 /////////////////////////////////////////////////////////////////////////////
-// poskytnutí prvku (s kontrolou platnosti offsetu/indexu)
+// return the empty sprite's picture for an invalid offset or index
 
 const CPicture& _fastcall CSprite::Get(const int off) const
 {
@@ -357,7 +353,7 @@ const CPicture& _fastcall CSprite::Get(const int off) const
 	{
 		return pData->Data[off];	// prvek na daném offsetu
 	}
-	return EmptySpriteData->Data[0]; // neplatný offset
+	return gBootstrapGlobals.EmptySpriteData->Data[0];
 }
 
 const CPicture& _fastcall CSprite::Get(const int faze, const int smer) const
@@ -366,7 +362,7 @@ const CPicture& _fastcall CSprite::Get(const int faze, const int smer) const
 	{
 		return pData->Data[faze + smer*pData->Faze];	// prvek
 	}
-	return EmptySpriteData->Data[0]; // neplatný offset
+	return gBootstrapGlobals.EmptySpriteData->Data[0];
 }
 
 
@@ -384,12 +380,12 @@ PICTUREDATA* CSprite::AktPicData()
 
 
 /////////////////////////////////////////////////////////////////////////////
-// vyprázdnění sprajtu (uvolnění dat)
+// release the sprite data and attach the empty sprite
 
 void CSprite::Empty()
 { 
 	Detach(); 
-	Attach(EmptySpriteData); 
+	Attach(gBootstrapGlobals.EmptySpriteData);
 }
 
 

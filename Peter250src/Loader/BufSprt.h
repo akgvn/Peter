@@ -35,8 +35,6 @@ typedef struct SPRITEDATA_
 
 #define SIZEOFSPRITEDATA	(6*sizeof(long) + sizeof(double)) // velikost položky dat sprajtu (bez dat)
 
-extern SPRITEDATA* EmptySpriteData;				// data prázdného sprajtu
-
 /////////////////////////////////////////////////////////////////////////////
 // popisovač sprajtu v souboru (40 B)
 
@@ -307,9 +305,9 @@ public:
 // vyprázdnění sprajtu (uvolnění dat)
 	void Empty();
 
-// test, zda je sprajt prázdný
-	inline BOOL IsEmpty() { return ((DWORD)pData == (DWORD)EmptySpriteData); };
-	inline BOOL IsNotEmpty() { return ((DWORD)pData != (DWORD)EmptySpriteData); };
+	// test for the shared empty sprite
+	inline BOOL IsEmpty() { return pData == gBootstrapGlobals.EmptySpriteData; };
+	inline BOOL IsNotEmpty() { return pData != gBootstrapGlobals.EmptySpriteData; };
 
 // vytvoření nového sprajtu (připraveno k zápisu, data jsou náhodná)
 	void New(int faze, int smer);
