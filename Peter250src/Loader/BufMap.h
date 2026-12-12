@@ -80,10 +80,9 @@ typedef struct MAPFILE_
 
 #define SIZEOFMAPFILE (4*sizeof(char) + sizeof(DWORD) + 3*sizeof(long))
 
-// statická inicializace plch
+// initialise the shared empty map
 
 void InitMap();
-extern MAPDATA* EmptyMapData;				// data prázdné plochy
 
 
 /////////////////////////////////////////////////////////////////////////////
@@ -186,9 +185,9 @@ public:
 // vyprázdnění plochy (uvolnění dat)
 	void Empty();
 
-// test, zda je plocha prázdná
-	inline BOOL IsEmpty() { return ((DWORD)pData == (DWORD)EmptyMapData); };
-	inline BOOL IsNotEmpty() { return ((DWORD)pData != (DWORD)EmptyMapData); };
+	// test for the shared empty map
+	inline BOOL IsEmpty() { return pData == gBootstrapGlobals.EmptyMapData; };
+	inline BOOL IsNotEmpty() { return pData != gBootstrapGlobals.EmptyMapData; };
 
 // vytvoření nové plochy (připraveno k zápisu, data jsou náhodná)
 	void New(int width, int height);

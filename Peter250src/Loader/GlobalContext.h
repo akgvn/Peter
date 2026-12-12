@@ -51,6 +51,7 @@ struct BootstrapGlobals
 	int TimerConst; // window timer interval in milliseconds
 	unsigned RandomSeed; // random number generator state
 	SPRITEDATA_* EmptySpriteData; // shared empty sprite
+	MAPDATA_* EmptyMapData; // shared empty map
 };
 
 extern BootstrapGlobals gBootstrapGlobals;

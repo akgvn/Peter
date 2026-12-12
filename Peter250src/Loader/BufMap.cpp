@@ -9,34 +9,29 @@
 
 
 /////////////////////////////////////////////////////////////////////////////
-// inicializační prázdná plocha (modifikuje se počet referencí!)
-
-MAPDATA*	EmptyMapData =	NULL;
-
-
-/////////////////////////////////////////////////////////////////////////////
-// statická inicializace ploch
+// initialise the shared one-cell map
 
 void InitMap()
 {
 #pragma warning ( disable: 4127)				// hlášení - konstantní podmínka
 	ASSERT(SIZEOFMAPITEM == 8);
 #pragma warning ( default: 4127)				// hlášení - konstantní podmínka
-	EmptyMapData = (MAPDATA*)MemGet(SIZEOFMAPDATA + SIZEOFMAPITEM);
-	EmptyMapData->Refer = 1;			// počet referencí
-	EmptyMapData->Width = 1;			// šířka
-	EmptyMapData->Height = 1;			// výška
-	EmptyMapData->Data[0].Icon.Init();	// inicializace ikony
-	EmptyMapData->Data[0].Param = 0;	// parametry
+	MAPDATA* map = (MAPDATA*)MemGet(SIZEOFMAPDATA + SIZEOFMAPITEM);
+	gBootstrapGlobals.EmptyMapData = map;
+	map->Refer = 1; // reference count
+	map->Width = 1;
+	map->Height = 1;
+	map->Data[0].Icon.Init(); // attach the shared empty icon
+	map->Data[0].Param = 0;
 }
 
 
 /////////////////////////////////////////////////////////////////////////////
-// konstruktor a destruktor
+// constructor and destructor
 
 CMap::CMap() 
 { 
-	Attach(EmptyMapData); 
+	Attach(gBootstrapGlobals.EmptyMapData);
 };
 
 CMap::CMap(const CMap& src) 
@@ -56,11 +51,11 @@ CMap::~CMap()
 
 
 /////////////////////////////////////////////////////////////////////////////
-// statický konstruktor a destruktor
+// explicit initialisation and cleanup
 
 void CMap::Init()
 { 
-	Attach(EmptyMapData);
+	Attach(gBootstrapGlobals.EmptyMapData);
 };
 
 void CMap::Init(MAPDATA* data)
@@ -136,12 +131,12 @@ void CMap::CopyWrite()
 
 
 /////////////////////////////////////////////////////////////////////////////
-// vyprázdnění plochy (uvolnění dat)
+// release the map data and attach the empty map
 
 void CMap::Empty()
 { 
 	Detach(); 
-	Attach(EmptyMapData); 
+	Attach(gBootstrapGlobals.EmptyMapData);
 }
 
 
@@ -156,7 +151,7 @@ void CMap::New(int width, int height)
 
 
 /////////////////////////////////////////////////////////////////////////////
-// poskytnutí prvku (s kontrolou platnosti offsetu/indexu)
+// return the empty map's cell for an invalid offset or index
 
 const MAPITEM& _fastcall CMap::Get(const int off) const
 {
@@ -164,7 +159,7 @@ const MAPITEM& _fastcall CMap::Get(const int off) const
 	{
 		return pData->Data[off];	// prvek na daném offsetu
 	}
-	return EmptyMapData->Data[0];	// neplatný offset
+	return gBootstrapGlobals.EmptyMapData->Data[0];
 }
 
 const MAPITEM& _fastcall CMap::Get(const int x, const int y) const
@@ -173,7 +168,7 @@ const MAPITEM& _fastcall CMap::Get(const int x, const int y) const
 	{
 		return pData->Data[x + y*pData->Width];	// prvek
 	}
-	return EmptyMapData->Data[0];	// neplatný offset
+	return gBootstrapGlobals.EmptyMapData->Data[0];
 }
 
 

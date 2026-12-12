@@ -671,7 +671,7 @@ ACPSET:
 	// initialise the shared empty sprite
 	InitSprite();
 
-// inicializace obsluhy ploch
+	// initialise the shared empty map
 	InitMap();
 
 // "initialization of global objects"

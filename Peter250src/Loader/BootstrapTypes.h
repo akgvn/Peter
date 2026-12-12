@@ -104,3 +104,4 @@ typedef struct PICTUREDATA_
 } PICTUREDATA;
 
 struct SPRITEDATA_;
+struct MAPDATA_;
