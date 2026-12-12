@@ -210,13 +210,6 @@ extern	bool		Release;			// je distribuční verze
 
 extern	CString		ExeFileName;		// jméno programu
 
-#ifdef _UNICODE
-typedef	BOOL (WINAPI *GETDISKFREESPACEEX) (LPCWSTR, __int64*, __int64*, __int64*);
-#else
-typedef	BOOL (WINAPI *GETDISKFREESPACEEX) (LPCSTR, __int64*, __int64*, __int64*);
-#endif
-extern GETDISKFREESPACEEX	pGetDiskFreeSpaceEx; // funkce GetDiskFreeSpaceEx (NULL=není)
-
 extern	HWND		PrevWindow;			// předešlé aktivní okno
 
 //////////////////////////////////////////////////////////////////////////////

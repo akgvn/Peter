@@ -45,3 +45,9 @@ typedef struct JAZYKINFO_
 	LPCTSTR MemErrNadp; // out-of-memory dialog title
 	LPCTSTR MemErrText; // out-of-memory message
 } JAZYKINFO;
+
+#ifdef _UNICODE
+typedef BOOL (WINAPI *GETDISKFREESPACEEX) (LPCWSTR, __int64*, __int64*, __int64*);
+#else
+typedef BOOL (WINAPI *GETDISKFREESPACEEX) (LPCSTR, __int64*, __int64*, __int64*);
+#endif

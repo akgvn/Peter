@@ -250,8 +250,6 @@ BYTE*		Shadows;					// tabulka pro generování stínu
 
 CString		ExeFileName;				// jméno tohoto programu
 
-GETDISKFREESPACEEX	pGetDiskFreeSpaceEx = NULL;	// funkce GetDiskFreeSpaceEx (NULL=není)
-
 //////////////////////////////////////////////////////////////////////////////
 // prázdné objekty (např. pro návrat neplatné položky z funkce)
 
@@ -612,10 +610,10 @@ ACPSET:
 		if (gBootstrapGlobals.KernLibrary != NULL)
 		{
 #ifdef _UNICODE
-			pGetDiskFreeSpaceEx = (GETDISKFREESPACEEX)
+			gBootstrapGlobals.pGetDiskFreeSpaceEx = (GETDISKFREESPACEEX)
 				::GetProcAddress(gBootstrapGlobals.KernLibrary, "GetDiskFreeSpaceExW");
 #else
-			pGetDiskFreeSpaceEx = (GETDISKFREESPACEEX)
+			gBootstrapGlobals.pGetDiskFreeSpaceEx = (GETDISKFREESPACEEX)
 				::GetProcAddress(gBootstrapGlobals.KernLibrary, "GetDiskFreeSpaceExA");
 #endif
 		}

@@ -4150,11 +4150,9 @@ void PlayCDBack()
 
 void GetDiskSpace()
 {
-// načtení informací novější funkcí
-	if (!pGetDiskFreeSpaceEx ||
-		!pGetDiskFreeSpaceEx(NULL, &DiskFreeUser, &DiskSize, &DiskFree))
-
-// načtení informací starší metodou
+	// fall back to the older API if GetDiskFreeSpaceEx is unavailable or fails
+	if (!gBootstrapGlobals.pGetDiskFreeSpaceEx ||
+		!gBootstrapGlobals.pGetDiskFreeSpaceEx(NULL, &DiskFreeUser, &DiskSize, &DiskFree))
 	{
 		DWORD sectc;
 		DWORD bytes;
