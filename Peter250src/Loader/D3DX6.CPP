@@ -496,7 +496,7 @@ bool _fastcall D3DX6InitDev2(bool hw, int type, DDPIXELFORMAT* pf)
  
 bool D3DX6InitDev3(bool hw, int type)
 {
-	if (ScreenBits <= 16)
+	if (gBootstrapGlobals.ScreenBits <= 16)
 	{
 		return (
 			D3DX6InitDev2(hw, type, &D3DZBufferFormat16S0) ||
@@ -2019,7 +2019,7 @@ void D3DX6AktState()
 {
 	D3DX6Dev->SetRenderState(D3DRENDERSTATE_TEXTUREPERSPECTIVE, TRUE);
 	D3DX6Dev->SetRenderState(D3DRENDERSTATE_SPECULARENABLE, TRUE);
-	D3DX6Dev->SetRenderState(D3DRENDERSTATE_DITHERENABLE, ((ScreenBits < 20) ? TRUE : FALSE));
+	D3DX6Dev->SetRenderState(D3DRENDERSTATE_DITHERENABLE, ((gBootstrapGlobals.ScreenBits < 20) ? TRUE : FALSE));
 	D3DX6Dev->SetRenderState(D3DRENDERSTATE_LASTPIXEL, TRUE);
 
 	for (int i = D3DRENDERSTATE_WRAP0; i <= D3DRENDERSTATE_WRAP7; i++)

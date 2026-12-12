@@ -518,7 +518,7 @@ bool D3GL0InitCont()
 // vytvoření nového kontextu
 	bool res;
 	
-	switch (ScreenBits)
+	switch (gBootstrapGlobals.ScreenBits)
 	{
 	case 24:
 		res = (	D3GL0TestGL2(dc, 24) ||
@@ -615,8 +615,8 @@ bool D3GL0Start(int type)
 // kontrola typu zařízení
 	if (type != NHALDev) return false;
 
-// test, zda není změna počtu bitů obrazovky (po načtení již nelze měnit)
-	int bits = ScreenBits;
+	// check the display depth; it cannot change after loading
+	int bits = gBootstrapGlobals.ScreenBits;
 
 	HDC dc = ::GetDC(MainFrame);
 	if (dc)
@@ -1408,7 +1408,7 @@ void D3GL0AktState()
 	pglDisable(GL_POLYGON_SMOOTH);
 	pglDisable(GL_POLYGON_STIPPLE);
 
-	if (ScreenBits < 20)
+	if (gBootstrapGlobals.ScreenBits < 20)
 	{
 		pglEnable(GL_DITHER);
 	}

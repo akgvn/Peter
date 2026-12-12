@@ -977,7 +977,7 @@ bool D3DX3Start(int type)
 			state->dwArg[0] = TRUE;
 			state++;
 			state->drstRenderStateType = D3DRENDERSTATE_DITHERENABLE;
-			state->dwArg[0] = ((ScreenBits < 20) ? TRUE : FALSE);
+			state->dwArg[0] = ((gBootstrapGlobals.ScreenBits < 20) ? TRUE : FALSE);
 			state++;
 			state->drstRenderStateType = D3DRENDERSTATE_WRAPU;
 			state->dwArg[0] = FALSE;

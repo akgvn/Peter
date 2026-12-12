@@ -215,7 +215,6 @@ _PVFV	__xc_z[] = { NULL };
 // globální proměnné
 
 CString		CommandLine;				// příkazový řádek
-int			ScreenBits;					// počet bitů na bod obrazovky
 int			TimerConst;					// konstanta pro časovač (pro 55 ms)
 
 
@@ -481,7 +480,7 @@ void AktDispInfo0()
 	HDC dc = ::GetDC(MainFrame);
 	if (dc)
 	{
-		ScreenBits = ::GetDeviceCaps(dc, BITSPIXEL);
+		gBootstrapGlobals.ScreenBits = ::GetDeviceCaps(dc, BITSPIXEL);
 		::ReleaseDC(MainFrame, dc);
 	}
 }

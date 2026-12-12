@@ -961,7 +961,7 @@ bool StartVideoMode()
 			gBootstrapGlobals.ScreenHeight = item->Height;
 			gBootstrapGlobals.ScreenWidth0 = gBootstrapGlobals.ScreenWidth;
 			gBootstrapGlobals.ScreenHeight0 = gBootstrapGlobals.ScreenHeight;
-			ScreenBits = item->Bits;
+			gBootstrapGlobals.ScreenBits = item->Bits;
 
 			// fit the window to the display
 			::SetWindowPos(MainFrame, HWND_TOPMOST, 0, 0,

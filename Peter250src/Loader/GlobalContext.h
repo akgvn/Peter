@@ -32,6 +32,7 @@ struct BootstrapGlobals
 	int ScreenHeight; // display client height, including DirectDraw mode
 	int ScreenWidth0; // display mode width
 	int ScreenHeight0; // display mode height
+	int ScreenBits; // bits per pixel
 };
 
 extern BootstrapGlobals gBootstrapGlobals;
