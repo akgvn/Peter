@@ -46,6 +46,7 @@ struct BootstrapGlobals
 	PAGE_* FreePage; // head of the unassigned page list
 	bool MemoryOK; // memory manager is ready
 	int TimerConst; // window timer interval in milliseconds
+	unsigned RandomSeed; // random number generator state
 };
 
 extern BootstrapGlobals gBootstrapGlobals;

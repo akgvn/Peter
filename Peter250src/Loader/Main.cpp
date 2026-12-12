@@ -381,12 +381,6 @@ const double raddeg = 57.2957795130823208768;		// konstanta pro převod z RAD na
 double* FactTab;									// tabulka faktoriálů
 
 //////////////////////////////////////////////////////////////////////////////
-// lokální proměnné
-
-unsigned	RandomSeed;					// proměnná pro generátor náhody
-
-
-//////////////////////////////////////////////////////////////////////////////
 // "initialization of the initializer/terminator function section"
 
 void InitTerm(_PVFV* beg, _PVFV* end)
@@ -633,11 +627,11 @@ ACPSET:
 	else
 		gBootstrapGlobals.TimerConst = 30; // timer for Windows 95
 
-// inicializace generátoru náhory
+	// seed the random number generator from local time
 	SYSTEMTIME systime;
 	::GetLocalTime(&systime);
 	unsigned time = systime.wMilliseconds + 137*systime.wSecond + 2567*systime.wMinute + 358946*systime.wDay;
-	RandomSeed = time + 486874*time;	// inicializace generátoru náhody
+	gBootstrapGlobals.RandomSeed = time + 486874*time;
 
 // inicializace koprocesoru
 	FPUDouble();
@@ -1582,18 +1576,19 @@ void DeKomp(BYTE* dstBuf, int dstNum, BYTE* srcBuf, int srcNum)
 
 
 /////////////////////////////////////////////////////////////////////////////
-// generátor náhody
+// random number generator
 
 int rand()
 {
-	RandomSeed = RandomSeed * 214013 + 2531011;
-	return ((RandomSeed >> 16) & 0x7fff);
+	gBootstrapGlobals.RandomSeed = gBootstrapGlobals.RandomSeed * 214013 + 2531011;
+	return ((gBootstrapGlobals.RandomSeed >> 16) & 0x7fff);
 }
 
 double Rand()
 {
-	RandomSeed = RandomSeed * 214013 + 2531011;
-	return (double)RandomSeed / (double) 4294967296;	// vydělení rozsahem LONG INT
+	gBootstrapGlobals.RandomSeed = gBootstrapGlobals.RandomSeed * 214013 + 2531011;
+	// scale the unsigned 32-bit value to [0, 1)
+	return (double)gBootstrapGlobals.RandomSeed / (double) 4294967296;
 }
 
 
