@@ -79,9 +79,6 @@ typedef struct REGION_
 
 bool MemoryOK = false;					// příznak platného správce paměti
 
-// region management
-static	REGION*	ResRegion = NULL;		// rezervní region (NULL=není)
-
 // obsluha nepřipojených stránek (následuje řetězec pomocí NextPage)
 static	PAGE*	FreePage = NULL;		// první nepřipojená stránka (NULL=není)
 
@@ -493,11 +490,11 @@ static bool NewPage(MODUL* modul)
 		return false;
 	}
 
-// inkremetace použitých stránek regionu, zrušení rezervace regiony
-	region->Used++;						// inkrementace použitých stránek
-	if (region == ResRegion)			// je to rezervní region?
+	// a region with an active page is no longer spare
+	region->Used++;
+	if (region == gBootstrapGlobals.ResRegion)
 	{
-		ResRegion = NULL;				// zrušení rezervního regionu
+		gBootstrapGlobals.ResRegion = NULL;
 	}
 
 // vyřazení stránky z řetězce nepřipojených stránek
@@ -587,21 +584,21 @@ static void DelPage(MODUL* modul)
 	}
 	FreePage = page;
 	
-// snížení čítače použitých stránek regionu, příp. uvolnění regionu
+	// keep only the most recently emptied region in reserve
 	region->Used--;
 	if (region->Used == 0)
 	{
-		if (ResRegion != NULL)
+		if (gBootstrapGlobals.ResRegion != NULL)
 		{
-			DelRegion();		// uvolnění rezervního regionu
+			DelRegion();
 		}
-		ResRegion = region;		// je to nyní rezervní region
+		gBootstrapGlobals.ResRegion = region;
 	}
 }
 
 
 /////////////////////////////////////////////////////////////////////////////
-// vytvoření rezervního regionu
+// allocate a spare region
 
 static bool NewRegion()
 {
@@ -650,7 +647,7 @@ static bool NewRegion()
 
 				// mark the region as used
 				*used = TRUE;		// příznak použití regionu
-				ResRegion = region;	// bude teď jako rezervní region
+				gBootstrapGlobals.ResRegion = region;
 				region->Used = 0;		// čítač použitých stránek
 
 // napojení stránek do řetězce nepřipojených stránek
@@ -675,14 +672,13 @@ static bool NewRegion()
 
 
 /////////////////////////////////////////////////////////////////////////////
-// zrušení rezevního regionu
+// release the spare region
 
 static void DelRegion()
 {
-// kontrola, zda je rezervní region
-	REGION* region = ResRegion;
+	REGION* region = gBootstrapGlobals.ResRegion;
 	if (region == NULL) return;
-	ResRegion = NULL;
+	gBootstrapGlobals.ResRegion = NULL;
 
 // odpojení stránek z řetězce nepřipojených stránek
 	PAGE* page = region->Pages;
