@@ -11509,7 +11509,7 @@ void FSetActive()
 	if (act != AppActive)
 	{
 		if (act && AppMinim) ::ShowWindow(MainFrame, SW_RESTORE);
-		::SetForegroundWindow(act ? MainFrame : PrevWindow);
+		::SetForegroundWindow(act ? MainFrame : gBootstrapGlobals.PrevWindow);
 		AppActive = act;
 	}
 }

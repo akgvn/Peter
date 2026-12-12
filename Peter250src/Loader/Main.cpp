@@ -240,7 +240,6 @@ PALETTEENTRY* SysPal = NULL;			// tabulka palet pro DirectDraw 256 barev
 
 DWORD*		StdPalExport;				// tabulka exportu vlastních barev na barvy Windows
 
-HWND		PrevWindow = NULL;			// předešlé aktivní okno
 
 bool		Dither = true;				// používat dithering
 
@@ -619,8 +618,8 @@ ACPSET:
 		}
 	}
 
-// úschova předešlého aktivního okna
-	PrevWindow = ::GetForegroundWindow();
+	// remember the foreground window
+	gBootstrapGlobals.PrevWindow = ::GetForegroundWindow();
 
 // inicializace informací o displeji
 	AktDispInfo();
@@ -941,10 +940,10 @@ void Exit(DWORD code)
 	::DeleteCriticalSection(&ExitCriticalSection);
 #endif
 
-// nastavení fokusu na předešlé okno
+	// restore focus to the previous window
 	if (AppActive)
 	{
-		::SetForegroundWindow(PrevWindow);
+		::SetForegroundWindow(gBootstrapGlobals.PrevWindow);
 	}
 
 // ukončení programu

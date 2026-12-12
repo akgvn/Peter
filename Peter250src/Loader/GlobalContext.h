@@ -27,6 +27,7 @@ struct BootstrapGlobals
 	int JazykDefImp; // fallback language for imports
 	HINSTANCE KernLibrary; // KERNEL32.DLL module handle
 	GETDISKFREESPACEEX pGetDiskFreeSpaceEx; // NULL if unavailable
+	HWND PrevWindow; // previously active window
 };
 
 extern BootstrapGlobals gBootstrapGlobals;

@@ -210,8 +210,6 @@ extern	bool		Release;			// je distribuční verze
 
 extern	CString		ExeFileName;		// jméno programu
 
-extern	HWND		PrevWindow;			// předešlé aktivní okno
-
 //////////////////////////////////////////////////////////////////////////////
 // language settings
 

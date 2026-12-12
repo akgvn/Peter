@@ -3004,7 +3004,7 @@ void AktPrevWindow()
 			{
 				if ((styl & (WS_VISIBLE | WS_DISABLED | WS_OVERLAPPEDWINDOW | WS_POPUP | WS_CHILD)) == (WS_VISIBLE | WS_OVERLAPPEDWINDOW))
 				{
-					PrevWindow = wnd;
+					gBootstrapGlobals.PrevWindow = wnd;
 					break;
 				}
 			}
