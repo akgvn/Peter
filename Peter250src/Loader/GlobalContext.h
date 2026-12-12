@@ -34,6 +34,7 @@ struct BootstrapGlobals
 	int ScreenHeight0; // display mode height
 	int ScreenBits; // bits per pixel
 	int MainFrameX; // horizontal centre of the main window
+	int MainFrameY; // vertical centre of the main window
 };
 
 extern BootstrapGlobals gBootstrapGlobals;

@@ -1017,7 +1017,7 @@ void FSetMap()
 
 				// save the current window centre
 				gBootstrapGlobals.MainFrameX = (wp.rcNormalPosition.left + wp.rcNormalPosition.right)/2;
-				MainFrameY = (wp.rcNormalPosition.top + wp.rcNormalPosition.bottom)/2;
+				gBootstrapGlobals.MainFrameY = (wp.rcNormalPosition.top + wp.rcNormalPosition.bottom)/2;
 
 // nastavení nových parametrů okna
 				wp.length = sizeof(WINDOWPLACEMENT);

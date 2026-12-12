@@ -319,7 +319,6 @@ RECT		ClientRect;								// klientská oblast hlavního okna
 int			ClientWidth = 0;						// šířka klientské oblasti
 int			ClientHeight = 0;						// výška klientské oblasti
 
-int			MainFrameY;								// souřadnice Y středu hlavního okna
 
 bool		ReqClose = false;						// požadavek uzavření okna od uživatele
 
@@ -397,7 +396,7 @@ void AdjustMainFrame(RECT* wrc)
 	// position the window around its saved centre
 	int left = gBootstrapGlobals.MainFrameX - width/2;
 	if (left < 0) left = 0;
-	int top = MainFrameY - height/2;
+	int top = gBootstrapGlobals.MainFrameY - height/2;
 	if (top < 0) top = 0;
 
 // uložení rozměrů
@@ -2346,7 +2345,7 @@ void InitClientRect(WINITEM* item)
 		if (::IsZoomed(MainFrame) == FALSE)
 		{
 			gBootstrapGlobals.MainFrameX = (wnd.left + wnd.right)/2;
-			MainFrameY = (wnd.top + wnd.bottom)/2;
+			gBootstrapGlobals.MainFrameY = (wnd.top + wnd.bottom)/2;
 		}
 
 // načtení souřadnic klientské oblasti okna
