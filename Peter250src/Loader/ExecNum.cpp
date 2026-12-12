@@ -3474,7 +3474,7 @@ double FGetWindowW()
 	}
 	else
 	{
-		return (double)ScreenWidth0/ICONWIDTH;
+		return (double)gBootstrapGlobals.ScreenWidth0/ICONWIDTH;
 	}
 }
 

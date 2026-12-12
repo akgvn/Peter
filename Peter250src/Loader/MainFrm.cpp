@@ -364,11 +364,11 @@ FINDREPLACE FindStruc;								// struktura pro hledání
 
 void AdjustMainFrame(RECT* wrc)
 {
-// požadované rozměry plochy
+	// limit the requested client area to the display size
 	ASSERT(Map.IsValid(0));
 	int width = RoundP(ICONWIDTH * Map[0].Width() * Meritko0);
 	int height = RoundP(ICONHEIGHT * Map[0].Height() * Meritko0);
-	if (width > ScreenWidth0) width = ScreenWidth0;
+	if (width > gBootstrapGlobals.ScreenWidth0) width = gBootstrapGlobals.ScreenWidth0;
 	if (height > ScreenHeight0) height = ScreenHeight0;
 
 // zjištění požadovaných rozměrů okna
@@ -389,10 +389,10 @@ void AdjustMainFrame(RECT* wrc)
 		}
 	}
 
-// korekce rozměrů
+	// limit the outer window dimensions as well
 	width = rc.right - rc.left;
 	height = rc.bottom - rc.top;
-	if (width > ScreenWidth0) width = ScreenWidth0;
+	if (width > gBootstrapGlobals.ScreenWidth0) width = gBootstrapGlobals.ScreenWidth0;
 	if (height > ScreenHeight0) height = ScreenHeight0;
 
 // souřadnice
@@ -959,7 +959,7 @@ bool StartVideoMode()
 			// save the display mode
 			gBootstrapGlobals.ScreenWidth = item->Width;
 			gBootstrapGlobals.ScreenHeight = item->Height;
-			ScreenWidth0 = gBootstrapGlobals.ScreenWidth;
+			gBootstrapGlobals.ScreenWidth0 = gBootstrapGlobals.ScreenWidth;
 			ScreenHeight0 = gBootstrapGlobals.ScreenHeight;
 			ScreenBits = item->Bits;
 

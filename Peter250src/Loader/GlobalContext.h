@@ -30,6 +30,7 @@ struct BootstrapGlobals
 	HWND PrevWindow; // previously active window
 	int ScreenWidth; // display client width, including DirectDraw mode
 	int ScreenHeight; // display client height, including DirectDraw mode
+	int ScreenWidth0; // display mode width
 };
 
 extern BootstrapGlobals gBootstrapGlobals;

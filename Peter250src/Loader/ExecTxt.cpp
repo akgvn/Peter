@@ -1914,7 +1914,7 @@ void _fastcall FGet3DMode(CString& text)
 		txt2 += _T('/');
 		txt3.Int(bits);
 		txt2 += txt3;
-		if ((width == ScreenWidth0) &&
+		if ((width == gBootstrapGlobals.ScreenWidth0) &&
 			(height == ScreenHeight0) &&
 			(bits == ScreenBits))
 		{

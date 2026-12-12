@@ -215,7 +215,6 @@ _PVFV	__xc_z[] = { NULL };
 // globální proměnné
 
 CString		CommandLine;				// příkazový řádek
-int			ScreenWidth0;				// šířka videomódu displeje
 int			ScreenHeight0;				// výška videomódu displeje
 int			ScreenBits;					// počet bitů na bod obrazovky
 int			TimerConst;					// konstanta pro časovač (pro 55 ms)
@@ -477,7 +476,7 @@ void AktDispInfo0()
 {
 	gBootstrapGlobals.ScreenWidth = ::GetSystemMetrics(SM_CXFULLSCREEN);
 	gBootstrapGlobals.ScreenHeight = ::GetSystemMetrics(SM_CYFULLSCREEN);
-	ScreenWidth0 = ::GetSystemMetrics(SM_CXSCREEN);
+	gBootstrapGlobals.ScreenWidth0 = ::GetSystemMetrics(SM_CXSCREEN);
 	ScreenHeight0 = ::GetSystemMetrics(SM_CYSCREEN);
 
 	HDC dc = ::GetDC(MainFrame);
