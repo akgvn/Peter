@@ -565,7 +565,7 @@ CString LoadText0()
 	char* data = JazykUkaz[gBootstrapGlobals.Jazyk];
 	if ((data == NULL) || (*(long*)data == 0))
 	{
-		data = JazykUkaz[JazykDefImp];
+		data = JazykUkaz[gBootstrapGlobals.JazykDefImp];
 		if ((data == NULL) || (*(long*)data == 0))
 		{
 			data = JazykUkaz[JAZYKENG];

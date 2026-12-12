@@ -18,8 +18,6 @@ char DATAsize[] =									// buffer importů od překladače
 //////////////////////////////////////////////////////////////////////////////
 // language settings
 
-int		JazykDefImp = 0;				// implicitní importovaný jazyk
-
 int		JazykUkaz0 = 0;					// ukazatel indexu načítaného textu
 char*	JazykUkaz[JAZYKNUM];			// ukazatele textů při načítání
 
@@ -437,20 +435,20 @@ void InitLang(int jazyk)
 		gBootstrapGlobals.Carka = ',';
 	}
 
-// implicitní jazyk pro import
+	// select the fallback language for imports
 	switch (jazyk)
 	{
 	case JAZYKCZ:
-		JazykDefImp = JAZYKSLO;
+		gBootstrapGlobals.JazykDefImp = JAZYKSLO;
 		break;
 
 	case JAZYKSLO:
 	case JAZYKPOL:
-		JazykDefImp = JAZYKCZ;
+		gBootstrapGlobals.JazykDefImp = JAZYKCZ;
 		break;
 
 	default:
-		JazykDefImp = JAZYKENG;
+		gBootstrapGlobals.JazykDefImp = JAZYKENG;
 	}
 }
 

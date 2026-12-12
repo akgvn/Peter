@@ -24,6 +24,7 @@ struct BootstrapGlobals
 	int VerzeOS; // system version
 	OSVERSIONINFO OSVersionInfo; // detailed Windows version information
 	HINSTANCE hInstance; // executable instance
+	int JazykDefImp; // fallback language for imports
 };
 
 extern BootstrapGlobals gBootstrapGlobals;
