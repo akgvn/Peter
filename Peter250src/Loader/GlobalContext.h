@@ -16,6 +16,7 @@ struct BootstrapGlobals
 	DWORD CharSet; // active font character set
 	int JazykDef; // default language
 	int Jazyk; // active language
+	DWORD LangID; // active language ID
 
 	// Remaining fields start at zero.
 	int VerzeOS; // system version

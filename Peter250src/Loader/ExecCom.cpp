@@ -7870,7 +7870,7 @@ void FSetLanguage()
 {
 	int langID = FIntR();
 
-	if (langID == (int)LangID) return;
+	if (langID == (int)gBootstrapGlobals.LangID) return;
 
 	gBootstrapGlobals.Jazyk = gBootstrapGlobals.JazykDef;
 

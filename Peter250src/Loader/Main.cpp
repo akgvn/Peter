@@ -20,7 +20,6 @@ char DATAsize[] =									// buffer importů od překladače
 
 int		JazykDefImp = 0;				// implicitní importovaný jazyk
 
-DWORD	LangID = 0x09;					// aktuální identifikátor jazyku
 DWORD	CodePage = CP_ACP;				// aktuální kódová stránka
 char	Carka = '.';					// oddělovač desetinné čárky při zobrazení čísel
 
@@ -165,6 +164,7 @@ BootstrapGlobals gBootstrapGlobals =
 	DEFAULT_CHARSET, // CharSet
 	JAZYKENG, // JazykDef
 	JAZYKENG, // Jazyk
+	0x09, // LangID
 };
 
 LPCTSTR ProductKey0 = _T("Software\\Gemtree Software\\Peter");
@@ -424,7 +424,7 @@ void InitTerm(_PVFV* beg, _PVFV* end)
 void InitLang(int jazyk)
 {
 	gBootstrapGlobals.Jazyk = jazyk;
-	LangID = gBootstrapGlobals.JazykInfo[jazyk].LangID;
+	gBootstrapGlobals.LangID = gBootstrapGlobals.JazykInfo[jazyk].LangID;
 	gBootstrapGlobals.CharSet = gBootstrapGlobals.JazykInfo[jazyk].CharSet;
 	CodePage = gBootstrapGlobals.JazykInfo[jazyk].CodePage;
 
@@ -465,7 +465,7 @@ void InitKeyb()
 /* JAKJAKJAK 051222
 
 	CString keyid;
-	int langid = LangID;
+	int langid = gBootstrapGlobals.LangID;
 	keyid.Hex(langid);
 
 	while (::LoadKeyboardLayout(keyid, KLF_ACTIVATE | KLF_SUBSTITUTE_OK) == NULL)
@@ -886,8 +886,8 @@ ACPSET:
 		Exit(EXITCODE_MAINFRAME);
 	}
 
-// inicializace klávesnice (ne pro angličtinu)
-	if (LangID != 9)
+	// initialise the keyboard for non-English languages
+	if (gBootstrapGlobals.LangID != 9)
 	{
 		InitKeyb();
 	}

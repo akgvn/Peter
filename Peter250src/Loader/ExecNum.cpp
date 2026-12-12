@@ -3883,9 +3883,9 @@ double FGetCodePage() { return CodePage; }
 
 
 /////////////////////////////////////////////////////////////////////////////
-// zjištění jazyku
+// get the active language ID
 
-double FGetLanguage() { return LangID; }
+double FGetLanguage() { return gBootstrapGlobals.LangID; }
 
 
 /***************************************************************************\
