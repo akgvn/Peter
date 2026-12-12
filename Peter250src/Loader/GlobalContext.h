@@ -35,6 +35,9 @@ struct BootstrapGlobals
 	int ScreenBits; // bits per pixel
 	int MainFrameX; // horizontal centre of the main window
 	int MainFrameY; // vertical centre of the main window
+#ifdef _MT
+	CRITICAL_SECTION ExitCriticalSection; // serialises shutdown
+#endif
 };
 
 extern BootstrapGlobals gBootstrapGlobals;

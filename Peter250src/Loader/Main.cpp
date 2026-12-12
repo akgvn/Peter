@@ -384,10 +384,6 @@ double* FactTab;									// tabulka faktoriálů
 //////////////////////////////////////////////////////////////////////////////
 // lokální proměnné
 
-#ifdef _MT
-static	CRITICAL_SECTION	ExitCriticalSection;	// kritická sekce pro konec programu
-#endif
-
 unsigned	RandomSeed;					// proměnná pro generátor náhody
 
 
@@ -621,9 +617,9 @@ ACPSET:
 	gBootstrapGlobals.MainFrameX = gBootstrapGlobals.ScreenWidth/2;
 	gBootstrapGlobals.MainFrameY = gBootstrapGlobals.ScreenHeight/2;
 
-// inicializace uzamykání ukončení programu
 #ifdef _MT
-	::InitializeCriticalSection(&ExitCriticalSection);
+	// initialise the shutdown lock
+	::InitializeCriticalSection(&gBootstrapGlobals.ExitCriticalSection);
 #endif
 
 // inicializace správce paměti
@@ -903,9 +899,9 @@ ACPSET:
 
 void Exit(DWORD code)
 {
-// uzamknutí ukončení programu
 #ifdef _MT
-	::EnterCriticalSection(&ExitCriticalSection);
+	// serialise shutdown
+	::EnterCriticalSection(&gBootstrapGlobals.ExitCriticalSection);
 #endif
 
 // zrušení palet
@@ -930,9 +926,9 @@ void Exit(DWORD code)
 // ukončení správce paměti
 	MemTerm();
 
-// uvolnění uzamykání ukončení programu
 #ifdef _MT
-	::DeleteCriticalSection(&ExitCriticalSection);
+	// dispose of the shutdown lock
+	::DeleteCriticalSection(&gBootstrapGlobals.ExitCriticalSection);
 #endif
 
 	// restore focus to the previous window
