@@ -39,6 +39,7 @@ struct BootstrapGlobals
 	CRITICAL_SECTION ExitCriticalSection; // serialises shutdown
 #endif
 	HANDLE hHeap; // private heap
+	char* UsedRegion; // region usage flags
 };
 
 extern BootstrapGlobals gBootstrapGlobals;

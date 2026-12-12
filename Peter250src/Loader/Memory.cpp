@@ -83,8 +83,7 @@ typedef struct REGION_
 
 bool MemoryOK = false;					// příznak platného správce paměti
 
-// obsluha regionů
-static	char*	UsedRegion;				// buffer příznaků použití regionů
+// region management
 static	int		NextRegion = REGSYSTEM;	// index příště přidělovaného regionu
 static	REGION*	ResRegion = NULL;		// rezervní region (NULL=není)
 
@@ -142,8 +141,9 @@ bool MemInit()
 	if (gBootstrapGlobals.hHeap == NULL) return false;
 
 	// allocate the region usage flags
-	UsedRegion = (char*) ::HeapAlloc(gBootstrapGlobals.hHeap, HEAP_ZERO_MEMORY | HEAPSERIALIZE, MAXREGS);
-	if (UsedRegion == NULL) return false;
+	gBootstrapGlobals.UsedRegion = (char*) ::HeapAlloc(gBootstrapGlobals.hHeap,
+		HEAP_ZERO_MEMORY | HEAPSERIALIZE, MAXREGS);
+	if (gBootstrapGlobals.UsedRegion == NULL) return false;
 
 // inicializace uzamykání přístupu k paměti
 #ifdef _MT
@@ -246,7 +246,7 @@ void _fastcall MemFree(void* adr)
 	if (adr == NULL) return;
 
 	// free blocks outside managed regions directly, without the allocator lock
-	if (!UsedRegion[(DWORD)adr/REGSIZE])
+	if (!gBootstrapGlobals.UsedRegion[(DWORD)adr/REGSIZE])
 	{
 		::HeapFree(gBootstrapGlobals.hHeap, HEAPSERIALIZE, adr);
 		return;
@@ -307,8 +307,8 @@ void* _fastcall MemSize(void* adr, int size)
 		return NULL;
 	}
 
-// kontrola, zda blok leží ve vlastním regionu
-	if (UsedRegion[(DWORD)adr/REGSIZE])
+	// check whether the block belongs to a managed region
+	if (gBootstrapGlobals.UsedRegion[(DWORD)adr/REGSIZE])
 	{
 
 // příprava ukazatelů
@@ -627,7 +627,7 @@ static bool NewRegion()
 
 // adresa zkoušeného regionu
 		region = (REGION*)(void*)(NextRegion*REGSIZE); // adresa regionu
-		used = &(UsedRegion[NextRegion]);	// příznak použití regionu
+		used = &gBootstrapGlobals.UsedRegion[NextRegion]; // region usage flag
 
 // posun indexu příštího regionu
 		NextRegion++;				// zvýšení indexu regionu
@@ -656,7 +656,7 @@ static bool NewRegion()
 					return false;
 				}
 
-// příznak použití regionu
+				// mark the region as used
 				*used = TRUE;		// příznak použití regionu
 				ResRegion = region;	// bude teď jako rezervní region
 				region->Used = 0;		// čítač použitých stránek
@@ -717,8 +717,8 @@ static void DelRegion()
 		page++;
 	}
 
-// zrušení příznaku použití regionu
-	UsedRegion[(DWORD)region/REGSIZE] = FALSE;
+	// mark the region as free
+	gBootstrapGlobals.UsedRegion[(DWORD)region/REGSIZE] = FALSE;
 
 // odpojení stránky popisovače regionu
 	VERIFY (::VirtualFree(region, PAGESIZE, MEM_DECOMMIT));
