@@ -177,7 +177,6 @@ extern	CBuf		PetBuf;				// buffer dat programu
 extern	char		DATAsize[];			// buffer importů od překladače
 
 extern	CString		CommandLine;		// příkazový řádek
-extern	int			ScreenHeight;		// výška klientské oblasti displeje (též v režimu DirectDraw)
 extern	int			ScreenWidth0;		// šířka videomódu displeje
 extern	int			ScreenHeight0;		// výška videomódu displeje
 extern	int			ScreenBits;			// počet bitů na bod obrazovky

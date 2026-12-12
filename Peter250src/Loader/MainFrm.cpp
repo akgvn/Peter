@@ -958,13 +958,14 @@ bool StartVideoMode()
 
 			// save the display mode
 			gBootstrapGlobals.ScreenWidth = item->Width;
-			ScreenHeight = item->Height;
+			gBootstrapGlobals.ScreenHeight = item->Height;
 			ScreenWidth0 = gBootstrapGlobals.ScreenWidth;
-			ScreenHeight0 = ScreenHeight;
+			ScreenHeight0 = gBootstrapGlobals.ScreenHeight;
 			ScreenBits = item->Bits;
 
 			// fit the window to the display
-			::SetWindowPos(MainFrame, HWND_TOPMOST, 0, 0, gBootstrapGlobals.ScreenWidth, ScreenHeight,
+			::SetWindowPos(MainFrame, HWND_TOPMOST, 0, 0,
+					gBootstrapGlobals.ScreenWidth, gBootstrapGlobals.ScreenHeight,
 					SWP_DRAWFRAME | SWP_FRAMECHANGED | SWP_NOCOPYBITS | SWP_SHOWWINDOW);
 
 // zapnutí kurzoru myši
@@ -2337,7 +2338,7 @@ void InitClientRect(WINITEM* item)
 		if (FullScreen)
 		{
 			ClientWidth = gBootstrapGlobals.ScreenWidth;
-			ClientHeight = ScreenHeight;
+			ClientHeight = gBootstrapGlobals.ScreenHeight;
 			item->ClientWidth = ClientWidth;
 			item->ClientHeight = ClientHeight;
 			return;

@@ -3510,7 +3510,7 @@ double FGetWindowHInt()
 	}
 	else
 	{
-		return (double)ScreenHeight/ICONHEIGHT;
+		return (double)gBootstrapGlobals.ScreenHeight/ICONHEIGHT;
 	}
 }
 

@@ -29,6 +29,7 @@ struct BootstrapGlobals
 	GETDISKFREESPACEEX pGetDiskFreeSpaceEx; // NULL if unavailable
 	HWND PrevWindow; // previously active window
 	int ScreenWidth; // display client width, including DirectDraw mode
+	int ScreenHeight; // display client height, including DirectDraw mode
 };
 
 extern BootstrapGlobals gBootstrapGlobals;
