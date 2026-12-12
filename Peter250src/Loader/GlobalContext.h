@@ -13,6 +13,7 @@ struct BootstrapGlobals
 {
 	DWORD DefCharSet; // default system font character set
 	JAZYKINFO JazykInfo[JAZYKNUM]; // language definitions and program text tables
+	DWORD CharSet; // active font character set
 
 	// Remaining fields start at zero.
 	int VerzeOS; // system version

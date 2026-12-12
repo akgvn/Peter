@@ -7800,7 +7800,7 @@ void FSetUDPText()
 
 
 /////////////////////////////////////////////////////////////////////////////
-// nastavení kódové stránky
+// set the code page and corresponding font character set
 
 void FSetCodePage()
 {
@@ -7811,43 +7811,43 @@ void FSetCodePage()
 	switch (n)
 	{
 	case 1250:
-		CharSet = EASTEUROPE_CHARSET;
+		gBootstrapGlobals.CharSet = EASTEUROPE_CHARSET;
 		break;
 
 	case 1251:
-		CharSet = RUSSIAN_CHARSET;
+		gBootstrapGlobals.CharSet = RUSSIAN_CHARSET;
 		break;
 
 	case 1252:
-		CharSet = ANSI_CHARSET;
+		gBootstrapGlobals.CharSet = ANSI_CHARSET;
 		break;
 
 	case 1253:
-		CharSet = GREEK_CHARSET;
+		gBootstrapGlobals.CharSet = GREEK_CHARSET;
 		break;
 
 	case 1254:
-		CharSet = TURKISH_CHARSET;
+		gBootstrapGlobals.CharSet = TURKISH_CHARSET;
 		break;
 
 	case 1255:
-		CharSet = HEBREW_CHARSET;
+		gBootstrapGlobals.CharSet = HEBREW_CHARSET;
 		break;
 
 	case 1256:
-		CharSet = ARABIC_CHARSET;
+		gBootstrapGlobals.CharSet = ARABIC_CHARSET;
 		break;
 
 	case 1257:
-		CharSet = BALTIC_CHARSET;
+		gBootstrapGlobals.CharSet = BALTIC_CHARSET;
 		break;
 
 	case 1258:
-		CharSet = VIETNAMESE_CHARSET;
+		gBootstrapGlobals.CharSet = VIETNAMESE_CHARSET;
 		break;
 
 	default:
-		CharSet = DEFAULT_CHARSET;
+		gBootstrapGlobals.CharSet = DEFAULT_CHARSET;
 	}
 }
 

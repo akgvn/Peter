@@ -228,7 +228,6 @@ extern	int		JazykDefImp;			// implicitní importovaný jazyk
 
 extern	int		Jazyk;					// aktuální jazyk
 extern	DWORD	LangID;					// aktuální identifikátor jazyku
-extern	DWORD	CharSet;				// aktuální znaková sada fontů
 extern	DWORD	CodePage;				// aktuální kódová stránka
 extern	char	Carka;					// oddělovač desetinné čárky při zobrazení čísel
 

@@ -24,7 +24,6 @@ int		JazykDefImp = 0;				// implicitní importovaný jazyk
 
 int		Jazyk = JAZYKENG;				// aktuální jazyk
 DWORD	LangID = 0x09;					// aktuální identifikátor jazyku
-DWORD	CharSet = DEFAULT_CHARSET;		// aktuální znaková sada fontů
 DWORD	CodePage = CP_ACP;				// aktuální kódová stránka
 char	Carka = '.';					// oddělovač desetinné čárky při zobrazení čísel
 
@@ -166,6 +165,7 @@ BootstrapGlobals gBootstrapGlobals =
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
 	},
+	DEFAULT_CHARSET, // CharSet
 };
 
 LPCTSTR ProductKey0 = _T("Software\\Gemtree Software\\Peter");
@@ -426,7 +426,7 @@ void InitLang(int jazyk)
 {
 	Jazyk = jazyk;
 	LangID = gBootstrapGlobals.JazykInfo[jazyk].LangID;
-	CharSet = gBootstrapGlobals.JazykInfo[jazyk].CharSet;
+	gBootstrapGlobals.CharSet = gBootstrapGlobals.JazykInfo[jazyk].CharSet;
 	CodePage = gBootstrapGlobals.JazykInfo[jazyk].CodePage;
 
 // desetinná tečka/čárka (tečku pouzívá pouze USA)
@@ -542,7 +542,7 @@ void WinMainCRTStartup()
 		goto ACPSET;
 
 	case 1255:
-		CharSet = HEBREW_CHARSET;
+		gBootstrapGlobals.CharSet = HEBREW_CHARSET;
 		break;
 
 	case 1256:
@@ -557,7 +557,7 @@ ACPSET:
 		break;
 
 	case 1258:
-		CharSet = VIETNAMESE_CHARSET;
+		gBootstrapGlobals.CharSet = VIETNAMESE_CHARSET;
 		break;
 
 	default:
