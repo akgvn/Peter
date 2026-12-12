@@ -7806,7 +7806,7 @@ void FSetCodePage()
 {
 	int n = FIntR();
 	if (n < 0) n = 0;
-	CodePage = n;
+	gBootstrapGlobals.CodePage = n;
 
 	switch (n)
 	{

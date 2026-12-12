@@ -68,7 +68,7 @@ CString::CString(LPCSTR text, const int length)
 		}
 	}
 	NewBuffer(len);
-	::MultiByteToWideChar(CodePage, 0, text, len, pData->Data, len+1);
+	::MultiByteToWideChar(gBootstrapGlobals.CodePage, 0, text, len, pData->Data, len+1);
 }
 
 #else //_UNICODE
@@ -85,7 +85,7 @@ CString::CString(LPCWSTR text, const int length)
 		}
 	}
 	NewBuffer(len);
-	::WideCharToMultiByte(CodePage, 0, text, len, pData->Data, len+1, NULL, NULL);
+	::WideCharToMultiByte(gBootstrapGlobals.CodePage, 0, text, len, pData->Data, len+1, NULL, NULL);
 }
 
 #endif //_UNICODE
@@ -143,7 +143,7 @@ void CString::Init(LPCSTR text, const int length)
 		}
 	}
 	NewBuffer(len);
-	::MultiByteToWideChar(CodePage, 0, text, len, pData->Data, len+1);
+	::MultiByteToWideChar(gBootstrapGlobals.CodePage, 0, text, len, pData->Data, len+1);
 }
 
 #else //_UNICODE
@@ -160,7 +160,7 @@ void CString::Init(LPCWSTR text, const int length)
 		}
 	}
 	NewBuffer(len);
-	::WideCharToMultiByte(CodePage, 0, text, len, pData->Data, len+1, NULL, NULL);
+	::WideCharToMultiByte(gBootstrapGlobals.CodePage, 0, text, len, pData->Data, len+1, NULL, NULL);
 }
 
 #endif //_UNICODE
@@ -183,14 +183,14 @@ void CString::Write(TCHAR* buf) const
 
 void CString::Write(LPSTR buf) const
 {
-	::WideCharToMultiByte(CodePage, 0, pData->Data, pData->Length, buf, pData->Length+1, NULL, NULL);
+	::WideCharToMultiByte(gBootstrapGlobals.CodePage, 0, pData->Data, pData->Length, buf, pData->Length+1, NULL, NULL);
 }
 
 #else // _UNICODE
 
 void CString::Write(LPWSTR buf) const
 {
-	::MultiByteToWideChar(CodePage, 0, pData->Data, pData->Length, buf, pData->Length+1);
+	::MultiByteToWideChar(gBootstrapGlobals.CodePage, 0, pData->Data, pData->Length, buf, pData->Length+1);
 }
 
 #endif // _UNICODE
@@ -808,8 +808,8 @@ bool CString::LoadFile(CString jmeno)
 	DWORD read;
 	::ReadFile(hFile, buf, size, &read, NULL);
 
-// načtení textu
-	::MultiByteToWideChar(CodePage, 0, buf, pData->Length, pData->Data, pData->Length+1);
+	// decode the text using the active code page
+	::MultiByteToWideChar(gBootstrapGlobals.CodePage, 0, buf, pData->Length, pData->Data, pData->Length+1);
 
 // zrušení bufferu
 	MemFree(buf);
@@ -1810,7 +1810,7 @@ const CString& _fastcall CString::operator= (LPCSTR txt)
 	if (txt) len = lstrlenA(txt);
 	Detach();
 	NewBuffer(len);
-	::MultiByteToWideChar(CodePage, 0, txt, len, pData->Data, len+1);
+	::MultiByteToWideChar(gBootstrapGlobals.CodePage, 0, txt, len, pData->Data, len+1);
 	return *this;
 }
 
@@ -1822,7 +1822,7 @@ const CString& _fastcall CString::operator= (LPCWSTR txt)
 	if (txt) len = lstrlenW(txt);
 	Detach();
 	NewBuffer(len);
-	::WideCharToMultiByte(CodePage, 0, txt, len, pData->Data, len+1, NULL, NULL);
+	::WideCharToMultiByte(gBootstrapGlobals.CodePage, 0, txt, len, pData->Data, len+1, NULL, NULL);
 	return *this;
 }
 

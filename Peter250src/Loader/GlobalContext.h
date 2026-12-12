@@ -17,6 +17,7 @@ struct BootstrapGlobals
 	int JazykDef; // default language
 	int Jazyk; // active language
 	DWORD LangID; // active language ID
+	DWORD CodePage; // active text code page
 
 	// Remaining fields start at zero.
 	int VerzeOS; // system version

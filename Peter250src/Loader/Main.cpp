@@ -20,7 +20,6 @@ char DATAsize[] =									// buffer importů od překladače
 
 int		JazykDefImp = 0;				// implicitní importovaný jazyk
 
-DWORD	CodePage = CP_ACP;				// aktuální kódová stránka
 char	Carka = '.';					// oddělovač desetinné čárky při zobrazení čísel
 
 int		JazykUkaz0 = 0;					// ukazatel indexu načítaného textu
@@ -165,6 +164,7 @@ BootstrapGlobals gBootstrapGlobals =
 	JAZYKENG, // JazykDef
 	JAZYKENG, // Jazyk
 	0x09, // LangID
+	CP_ACP, // CodePage
 };
 
 LPCTSTR ProductKey0 = _T("Software\\Gemtree Software\\Peter");
@@ -426,7 +426,7 @@ void InitLang(int jazyk)
 	gBootstrapGlobals.Jazyk = jazyk;
 	gBootstrapGlobals.LangID = gBootstrapGlobals.JazykInfo[jazyk].LangID;
 	gBootstrapGlobals.CharSet = gBootstrapGlobals.JazykInfo[jazyk].CharSet;
-	CodePage = gBootstrapGlobals.JazykInfo[jazyk].CodePage;
+	gBootstrapGlobals.CodePage = gBootstrapGlobals.JazykInfo[jazyk].CodePage;
 
 // desetinná tečka/čárka (tečku pouzívá pouze USA)
 	if (jazyk == JAZYKENG)

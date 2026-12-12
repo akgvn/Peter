@@ -224,7 +224,6 @@ extern	HWND		PrevWindow;			// předešlé aktivní okno
 
 extern	int		JazykDefImp;			// implicitní importovaný jazyk
 
-extern	DWORD	CodePage;				// aktuální kódová stránka
 extern	char	Carka;					// oddělovač desetinné čárky při zobrazení čísel
 
 extern	int		JazykUkaz0;				// ukazatel indexu načítaného textu
