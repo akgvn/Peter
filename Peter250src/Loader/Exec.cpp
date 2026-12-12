@@ -4486,7 +4486,7 @@ void _fastcall InitAlias(CString name)
 void _fastcall InitAliasGroup(int lan)
 {
 	CString temp;
-	temp.Int(JazykInfo[lan].LangID);
+	temp.Int(gBootstrapGlobals.JazykInfo[lan].LangID);
 	AliasGroup = _T("LANGID ");
 	AliasGroup += temp;
 }

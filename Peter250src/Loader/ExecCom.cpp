@@ -7876,7 +7876,7 @@ void FSetLanguage()
 
 	for (int ll = 0; ll < JAZYKNUM; ll++)
 	{
-		if (JazykInfo[ll].LangID == langID)
+		if (gBootstrapGlobals.JazykInfo[ll].LangID == langID)
 		{
 			Jazyk = ll;
 			break;
@@ -7886,10 +7886,10 @@ void FSetLanguage()
 	InitLang(Jazyk);
 	InitKeyb();
 
-// příprava ukazatelů jazyků
+	// set up the language text pointers
 	for (int lan = 0; lan < JAZYKNUM; lan++)
 	{
-		JazykUkaz[lan] = JazykInfo[lan].TextTab;
+		JazykUkaz[lan] = gBootstrapGlobals.JazykInfo[lan].TextTab;
 	}
 	JazykUkaz0 = 0;
 

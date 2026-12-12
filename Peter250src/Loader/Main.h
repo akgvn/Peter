@@ -220,51 +220,7 @@ extern GETDISKFREESPACEEX	pGetDiskFreeSpaceEx; // funkce GetDiskFreeSpaceEx (NUL
 extern	HWND		PrevWindow;			// předešlé aktivní okno
 
 //////////////////////////////////////////////////////////////////////////////
-// definice jazyků
-
-enum JAZYKID {							// (identifikátor jazyku - hledej LANGID)
-		JAZYKARA,						// arabsky (0x401)
-		JAZYKBUL,						// bulharsky (0x402)
-		JAZYKCZ,						// česky (0x405)
-		JAZYKDAN,						// dánsky (0x406)
-		JAZYKGER,						// německy (0x407)
-		JAZYKREC,						// řecky (0x408)
-		JAZYKENG,						// anglicky (0x409)
-		JAZYKSPA,						// španělsky (0x40A)
-		JAZYKFIN,						// finsky (0x40b)
-		JAZYKFRA,						// francouzsky (0x40C)
-		JAZYKHEB,						// hebrejsky (0x40d)
-		JAZYKMAD,						// maďarsky (0x40e)
-		JAZYKISL,						// islandsky (0x40f)
-		JAZYKITA,						// italsky (0x410)
-		JAZYKHOL,						// holandsky (0x413)
-		JAZYKNOR,						// norsky (0x414)
-		JAZYKPOL,						// polsky (0x415)
-		JAZYKPOR,						// portugalsky (0x816)
-		JAZYKRUM,						// rumunsky (0x418)
-		JAZYKRUS,						// rusky (0x419)
-		JAZYKSRB,						// srbochorvatsky (0x41a)
-		JAZYKSLO,						// slovensky (0x41b)
-		JAZYKALB,						// albánsky (0x41c)
-		JAZYKSWE,						// šwédsky (0x41d)
-		JAZYKTUR,						// turecky (0x41f)
-		JAZYKVIE,						// vietnamsky (0x42a)
-
-		JAZYKNUM						// počet jazyků
-};
-
-// jazykové informace
-typedef struct JAZYKINFO_
-{
-	int					LangID;			// identifikátor jazyku
-	int					CodePage;		// kódová stránka znaků
-	int					CharSet;		// znaková sada fontů
-	char*				TextTab;		// adresa začátku textů v programu (NULL=není)
-	LPCTSTR				CancelTxt;		// text "Storno"
-	LPCTSTR				AllFilesTxt;	// text "všechny soubory"
-	LPCTSTR				MemErrNadp;		// text nadpisu okna hlášení o nedostatku paměti
-	LPCTSTR				MemErrText;		// text okna hlášení o nedostatku paměti
-} JAZYKINFO;
+// language settings
 
 extern	int		JazykDef;				// implicitní jazyk
 
@@ -278,8 +234,6 @@ extern	char	Carka;					// oddělovač desetinné čárky při zobrazení čísel
 
 extern	int		JazykUkaz0;				// ukazatel indexu načítaného textu
 extern	char*	JazykUkaz[JAZYKNUM];	// ukazatele textů při načítání
-
-extern JAZYKINFO JazykInfo[JAZYKNUM];	// tabulka definic jazyků
 
 //////////////////////////////////////////////////////////////////////////////
 // prázdné objekty (např. pro návrat neplatné položky z funkce)

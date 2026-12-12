@@ -655,9 +655,9 @@ void Load()
 		{
 			for (lan = 0; lan < JAZYKNUM; lan++)
 			{
-				if (JazykInfo[lan].LangID == ((TEXTPROG*)data)->LangID)
+				if (gBootstrapGlobals.JazykInfo[lan].LangID == ((TEXTPROG*)data)->LangID)
 				{
-					JazykInfo[lan].TextTab = data + SIZEOFTEXTPROG;
+					gBootstrapGlobals.JazykInfo[lan].TextTab = data + SIZEOFTEXTPROG;
 					break;
 				}
 			}
@@ -672,10 +672,10 @@ void Load()
 		}
 		ASSERT((BYTE*)data - BufAdr(BufTxtID) == PetAdr->piText.Delka);
 
-	// příprava ukazatelů jazyků
+		// set up the language text pointers
 		for (lan = 0; lan < JAZYKNUM; lan++)
 		{
-			JazykUkaz[lan] = JazykInfo[lan].TextTab;
+			JazykUkaz[lan] = gBootstrapGlobals.JazykInfo[lan].TextTab;
 		}
 		JazykUkaz0 = 0;
 

@@ -844,7 +844,7 @@ BOOL CALLBACK DialogTextProc(HWND hWnd, UINT nMsg, WPARAM wParam, LPARAM lParam)
 			DialogText3.SetDialogText(hWnd, IDC_TEXT3);
 			DialogTextPar.SetDialogText(hWnd, IDC_EDIT);
 			CString txt;
-			txt = JazykInfo[Jazyk].CancelTxt;
+			txt = gBootstrapGlobals.JazykInfo[Jazyk].CancelTxt;
 			txt.SetDialogText(hWnd, IDCANCEL);
 		}
 		return TRUE;
@@ -1028,10 +1028,10 @@ void _fastcall FDialogOpenSave(CString& text, bool save)
 		radek.TrimLeft();
 		radek.TrimRight();
 
-// implicitní název masky
+		// default file filter label
 		if (radek.IsEmpty())
 		{
-			radek = JazykInfo[Jazyk].AllFilesTxt;
+			radek = gBootstrapGlobals.JazykInfo[Jazyk].AllFilesTxt;
 			radek += _T(" (*.*)");
 		}
 

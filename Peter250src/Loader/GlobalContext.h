@@ -1,6 +1,6 @@
 #pragma once
 
-#include <windows.h>
+#include "BootstrapTypes.h"
 
 // The following types exist because there's a LOT of globals laying around in the Peter
 // source code. The idea for these is... we collect all the globals in these context
@@ -12,6 +12,7 @@
 struct BootstrapGlobals
 {
 	DWORD DefCharSet; // default system font character set
+	JAZYKINFO JazykInfo[JAZYKNUM]; // language definitions and program text tables
 
 	// Remaining fields start at zero.
 	int VerzeOS; // system version

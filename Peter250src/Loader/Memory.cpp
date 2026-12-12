@@ -181,11 +181,12 @@ void MemTerm()
 
 
 /////////////////////////////////////////////////////////////////////////////
-// chyba paměti
+// out-of-memory notification
 
 void MemErr()
 {
-	::MessageBox(NULL, JazykInfo[Jazyk].MemErrText, JazykInfo[Jazyk].MemErrNadp, MB_OK | MB_ICONSTOP);
+	const JAZYKINFO& language = gBootstrapGlobals.JazykInfo[Jazyk];
+	::MessageBox(NULL, language.MemErrText, language.MemErrNadp, MB_OK | MB_ICONSTOP);
 	Exit(EXITCODE_MEMERR);
 }
 

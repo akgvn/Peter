@@ -3,11 +3,6 @@
 #define INITGUID
 #include "Main.h"
 
-BootstrapGlobals gBootstrapGlobals =
-{
-	DEFAULT_CHARSET, // DefCharSet
-};
-
 //////////////////////////////////////////////////////////////////////////////
 // sekce programu Petříka
 
@@ -21,7 +16,7 @@ char DATAsize[] =									// buffer importů od překladače
 };
 
 //////////////////////////////////////////////////////////////////////////////
-// definice jazyků
+// language settings
 
 int		JazykDef = JAZYKENG;			// implicitní jazyk
 
@@ -36,138 +31,141 @@ char	Carka = '.';					// oddělovač desetinné čárky při zobrazení čísel
 int		JazykUkaz0 = 0;					// ukazatel indexu načítaného textu
 char*	JazykUkaz[JAZYKNUM];			// ukazatele textů při načítání
 
-JAZYKINFO JazykInfo[JAZYKNUM] =
+BootstrapGlobals gBootstrapGlobals =
 {
-// arabsky
+	DEFAULT_CHARSET, // DefCharSet
+	{ // JazykInfo
+	// Arabic
 	0x01,	1256,	ARABIC_CHARSET,	NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// bulharsky
+	// Bulgarian
 	0x02,	1251,	RUSSIAN_CHARSET,	NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// česky
+	// Czech
 	0x05,	1250,	EASTEUROPE_CHARSET,	NULL,
 										_T("Storno"),	_T("Všechny soubory"),
 										_T("Nedostatek paměti"),
 										_T("Lituji, program bude ukončen z důvodu nedostatku paměti!"),
-// dánsky
+	// Danish
 	0x06,	1252,	ANSI_CHARSET,		NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// německy
+	// German
 	0x07,	1252,	ANSI_CHARSET,		NULL,
 										_T("Abbrechen"),_T("Alle Dateien"),
 										_T("Speicherplatzmangel"),
 										_T("Ich bedauere, das Programm wird wegen Speicherplatzmangel beendet!"),
-// řecky
+	// Greek
 	0x08,	1253,	GREEK_CHARSET,		NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// anglicky
+	// English
 	0x09,	1252,	ANSI_CHARSET,		NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// španělsky
+	// Spanish
 	0x0a,	1252,	ANSI_CHARSET,		NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// finsky
+	// Finnish
 	0x0b,	1257,	BALTIC_CHARSET,		NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// francouzsky
+	// French
 	0x0c,	1252,	ANSI_CHARSET,		NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// hebrejsky
+	// Hebrew
 	0x0d,	1255,	HEBREW_CHARSET,		NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// maďarsky
+	// Hungarian
 	0x0e,	1250,	EASTEUROPE_CHARSET,	NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// islandsky
+	// Icelandic
 	0x0f,	1257,	BALTIC_CHARSET,		NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// italsky
+	// Italian
 	0x10,	1252,	ANSI_CHARSET,		NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// holansky
+	// Dutch
 	0x13,	1252,	ANSI_CHARSET,		NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// norsky
+	// Norwegian
 	0x14,	1257,	BALTIC_CHARSET,		NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// polsky
+	// Polish
 	0x15,	1250,	EASTEUROPE_CHARSET,	NULL,
 										_T("Anuluj"),	_T("Wszystkie pliki"),
 										_T("Brak pamięci"),
 										_T("Żałuję, program będzie zakończeny z powodu braku pamięci!"),
-// portugalsky
+	// Portuguese
 	0x16,	1252,	ANSI_CHARSET,		NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// rumunsky
+	// Romanian
 	0x18,	1251,	RUSSIAN_CHARSET,	NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// rusky
+	// Russian
 	0x19,	1251,	RUSSIAN_CHARSET,	NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// srbochorvátsky
+	// Serbo-Croatian
 	0x1a,	1250,	EASTEUROPE_CHARSET,	NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// slovensky
+	// Slovak
 	0x1b,	1250,	EASTEUROPE_CHARSET,	NULL,
 										_T("Storno"),	_T("Všetky súbory"),
 										_T("Nedostatok pamäti"),
 										_T("Ľutujem, program bude ukončený z dôvodu nedostatku pamäti!"),
-// albánsky
+	// Albanian
 	0x1c,	1253,	GREEK_CHARSET,		NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// švédsky
+	// Swedish
 	0x1d,	1257,	BALTIC_CHARSET,		NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// turecky
+	// Turkish
 	0x1f,	1254,	TURKISH_CHARSET,	NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
-// vietnamsky
+	// Vietnamese
 	0x2a,	1258,	VIETNAMESE_CHARSET,	NULL,
 										_T("Cancel"),	_T("All files"),
 										_T("Insufficient Memory"),
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
+	},
 };
 
 LPCTSTR ProductKey0 = _T("Software\\Gemtree Software\\Peter");
@@ -422,14 +420,14 @@ void InitTerm(_PVFV* beg, _PVFV* end)
 
 
 //////////////////////////////////////////////////////////////////////////////
-// inicializace jazyku
+// initialise the active language
 
 void InitLang(int jazyk)
 {
 	Jazyk = jazyk;
-	LangID = JazykInfo[jazyk].LangID;
-	CharSet = JazykInfo[jazyk].CharSet;
-	CodePage = JazykInfo[jazyk].CodePage;
+	LangID = gBootstrapGlobals.JazykInfo[jazyk].LangID;
+	CharSet = gBootstrapGlobals.JazykInfo[jazyk].CharSet;
+	CodePage = gBootstrapGlobals.JazykInfo[jazyk].CodePage;
 
 // desetinná tečka/čárka (tečku pouzívá pouze USA)
 	if (jazyk == JAZYKENG)
@@ -550,8 +548,8 @@ void WinMainCRTStartup()
 	case 1256:
 		gBootstrapGlobals.DefCharSet = ARABIC_CHARSET;
 ACPSET:
-		JazykInfo[JAZYKENG].CodePage = acp;
-		JazykInfo[JAZYKENG].CharSet = gBootstrapGlobals.DefCharSet;
+		gBootstrapGlobals.JazykInfo[JAZYKENG].CodePage = acp;
+		gBootstrapGlobals.JazykInfo[JAZYKENG].CharSet = gBootstrapGlobals.DefCharSet;
 		break;
 
 	case 1257:
@@ -566,7 +564,7 @@ ACPSET:
 		gBootstrapGlobals.DefCharSet = DEFAULT_CHARSET;
 	}
 
-// zjištění aktuálního jazyku
+	// select the current language
 	{
 		DWORD num = 0;
 		HKEY hkey;
@@ -599,7 +597,7 @@ ACPSET:
 
 		for (int ll = 0; ll < JAZYKNUM; ll++)
 		{
-			if (JazykInfo[ll].LangID == (int)num)
+			if (gBootstrapGlobals.JazykInfo[ll].LangID == (int)num)
 			{
 				JazykDef = ll;
 				break;
