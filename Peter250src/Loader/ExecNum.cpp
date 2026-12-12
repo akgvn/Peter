@@ -3451,7 +3451,7 @@ double FGetWindowY()
 		int height;
 		if ((item->Typ == WINITEM_WINDOW) || (item->Typ == WINITEM_WINDOWRO))
 		{
-			height = ScreenHeight0;
+			height = gBootstrapGlobals.ScreenHeight0;
 		}
 		else
 		{
@@ -3498,7 +3498,7 @@ double FGetWindowH()
 	}
 	else
 	{
-		return (double)ScreenHeight0/ICONHEIGHT;
+		return (double)gBootstrapGlobals.ScreenHeight0/ICONHEIGHT;
 	}
 }
 

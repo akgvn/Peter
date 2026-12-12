@@ -177,7 +177,6 @@ extern	CBuf		PetBuf;				// buffer dat programu
 extern	char		DATAsize[];			// buffer importů od překladače
 
 extern	CString		CommandLine;		// příkazový řádek
-extern	int			ScreenHeight0;		// výška videomódu displeje
 extern	int			ScreenBits;			// počet bitů na bod obrazovky
 extern	int			TimerConst;			// konstanta pro časovač (pro 55 ms)
 

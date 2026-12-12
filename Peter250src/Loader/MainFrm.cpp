@@ -369,7 +369,7 @@ void AdjustMainFrame(RECT* wrc)
 	int width = RoundP(ICONWIDTH * Map[0].Width() * Meritko0);
 	int height = RoundP(ICONHEIGHT * Map[0].Height() * Meritko0);
 	if (width > gBootstrapGlobals.ScreenWidth0) width = gBootstrapGlobals.ScreenWidth0;
-	if (height > ScreenHeight0) height = ScreenHeight0;
+	if (height > gBootstrapGlobals.ScreenHeight0) height = gBootstrapGlobals.ScreenHeight0;
 
 // zjištění požadovaných rozměrů okna
 	RECT rc;
@@ -393,7 +393,7 @@ void AdjustMainFrame(RECT* wrc)
 	width = rc.right - rc.left;
 	height = rc.bottom - rc.top;
 	if (width > gBootstrapGlobals.ScreenWidth0) width = gBootstrapGlobals.ScreenWidth0;
-	if (height > ScreenHeight0) height = ScreenHeight0;
+	if (height > gBootstrapGlobals.ScreenHeight0) height = gBootstrapGlobals.ScreenHeight0;
 
 // souřadnice
 	int left = MainFrameX - width/2;
@@ -960,7 +960,7 @@ bool StartVideoMode()
 			gBootstrapGlobals.ScreenWidth = item->Width;
 			gBootstrapGlobals.ScreenHeight = item->Height;
 			gBootstrapGlobals.ScreenWidth0 = gBootstrapGlobals.ScreenWidth;
-			ScreenHeight0 = gBootstrapGlobals.ScreenHeight;
+			gBootstrapGlobals.ScreenHeight0 = gBootstrapGlobals.ScreenHeight;
 			ScreenBits = item->Bits;
 
 			// fit the window to the display

@@ -1191,11 +1191,11 @@ bool FMouseItem()
 	{
 		WINITEM* item = &Win[id];
 
-// příprava výšky rodiče
+		// determine the parent height
 		int height;
 		if ((item->Typ == WINITEM_WINDOW) || (item->Typ == WINITEM_WINDOWRO))
 		{
-			height = ScreenHeight0;
+			height = gBootstrapGlobals.ScreenHeight0;
 		}
 		else
 		{
