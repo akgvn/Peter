@@ -1,0 +1,18 @@
+#pragma once
+
+// The following types exist because there's a LOT of globals laying around in the Peter
+// source code. The idea for these is... we collect all the globals in these context
+// structures & we'll have only one global singleton for everything that was scattered
+// around before.
+
+// This will contain things that get manually initialised before `InitTerm`.
+// Probably to be moved into `GlobalContext` once I confirm behaviour correctness.
+struct BootstrapGlobals
+{
+};
+
+// This will eventually probably own all mutable state, and we'll be passing this
+// around as `GlobalContext& ctx` to all functions.
+struct GlobalContext
+{
+};
