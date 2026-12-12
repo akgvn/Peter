@@ -32,8 +32,6 @@
 /////////////////////////////////////////////////////////////////////////////
 // struktury
 
-struct MODUL_;
-
 // struktura datového prvku - 8 bajtů
 typedef struct ITEM_
 {
@@ -52,17 +50,9 @@ typedef struct PAGE_
 {
 	PAGE_*		NextPage;				// adresa další stránky (NULL=konec)
 	PAGE_*		PrevPage;				// adresa předešlé stránky (NULL=začátek)
-	MODUL_*		Modul;					// adresa popisovače modulu
+	MODUL_*		Modul;					// size class for this page
 	long		Used;					// čítač použitých položek
 } PAGE;
-
-// struktura popisovače modulu
-typedef struct MODUL_
-{
-	ITEM*		FreeItem;				// adresa volného prvku
-	PAGE*		ResPage;				// rezervní stránka (NULL=není)
-	long		Size;					// velikost datové položky
-} MODUL;
 
 // struktura regionu - velikost REGSIZE
 typedef struct REGION_
@@ -72,23 +62,6 @@ typedef struct REGION_
 	PAGE		Pages[DATAPAGES];		// popisovače stránek
 	DATA		Data[DATAPAGES];		// data
 } REGION;
-
-
-/////////////////////////////////////////////////////////////////////////////
-// allocation size classes
-static	MODUL	Modul[12] = {
-					NULL,	NULL,	0x0008,
-					NULL,	NULL,	0x0010,
-					NULL,	NULL,	0x0020,
-					NULL,	NULL,	0x0040,
-					NULL,	NULL,	0x0080,
-					NULL,	NULL,	0x0100,
-					NULL,	NULL,	0x0200,
-					NULL,	NULL,	0x0400,
-					NULL,	NULL,	0x0800,
-					NULL,	NULL,	0x1000,
-					NULL,	NULL,	0x2000,
-					NULL,	NULL,	0x4000 };
 
 
 /////////////////////////////////////////////////////////////////////////////
@@ -193,11 +166,11 @@ void* _fastcall MemGet(int size)
 		::EnterCriticalSection(&gBootstrapGlobals.MemoryCriticalSection);
 #endif
 
-// určení modulu velikosti prvku
-		MODUL* modul = Modul;		// začátek popisovačů modulů
+		// find the smallest size class that fits the request
+		MODUL* modul = gBootstrapGlobals.Modul;
 		while (size > modul->Size)
 		{
-			modul++;				// zvýšení ukazatele modulů
+			modul++;
 		}
 
 // vytvoření datového prvku

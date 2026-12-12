@@ -54,3 +54,12 @@ typedef BOOL (WINAPI *GETDISKFREESPACEEX) (LPCSTR, __int64*, __int64*, __int64*)
 
 struct REGION_;
 struct PAGE_;
+struct ITEM_;
+
+// One size class in the small-block allocator.
+typedef struct MODUL_
+{
+	ITEM_* FreeItem; // first free item
+	PAGE_* ResPage; // spare page, or NULL
+	long Size; // bytes per item
+} MODUL;

@@ -19,6 +19,7 @@ struct BootstrapGlobals
 	DWORD LangID; // active language ID
 	DWORD CodePage; // active text code page
 	char Carka; // decimal separator
+	MODUL Modul[12]; // allocation size classes
 
 	// Remaining fields start at zero.
 	int VerzeOS; // system version

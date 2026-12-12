@@ -162,6 +162,20 @@ BootstrapGlobals gBootstrapGlobals =
 	0x09, // LangID
 	CP_ACP, // CodePage
 	'.', // Carka
+	{ // Modul: free list, spare page and item size in bytes
+		{ NULL, NULL, 0x0008 },
+		{ NULL, NULL, 0x0010 },
+		{ NULL, NULL, 0x0020 },
+		{ NULL, NULL, 0x0040 },
+		{ NULL, NULL, 0x0080 },
+		{ NULL, NULL, 0x0100 },
+		{ NULL, NULL, 0x0200 },
+		{ NULL, NULL, 0x0400 },
+		{ NULL, NULL, 0x0800 },
+		{ NULL, NULL, 0x1000 },
+		{ NULL, NULL, 0x2000 },
+		{ NULL, NULL, 0x4000 }
+	},
 };
 
 LPCTSTR ProductKey0 = _T("Software\\Gemtree Software\\Peter");
