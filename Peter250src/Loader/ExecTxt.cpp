@@ -897,11 +897,11 @@ void _fastcall FDialogText(CString& text)
 // překreslení displeje před vyvoláním dialogu
 	ReDisp();
 
-// vyvolání dialogu
+		// show the dialog
 	IsOverlay = true;
 
 	::DialogBoxParam(
-			hInstance,
+			gBootstrapGlobals.hInstance,
 			MAKEINTRESOURCE(IDD_TEXT_PARAM),
 			Win[DialogParent].Wnd,
 			(DLGPROC)DialogTextProc,

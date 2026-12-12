@@ -764,7 +764,7 @@ void CString::Load(const int nID)
 {
 	TCHAR buf[0x201];
 	buf[0] = 0;
-	int len = ::LoadString(hInstance, nID, buf, 0x200);
+	int len = ::LoadString(gBootstrapGlobals.hInstance, nID, buf, 0x200);
 	Detach();
 	NewBuffer(len);	
 	MemCopy(pData->Data, buf, len*sizeof(TCHAR));

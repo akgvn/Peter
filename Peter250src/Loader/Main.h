@@ -98,6 +98,7 @@ typedef DWORD D3DCOLORMODEL;
 #include <richedit.h>					// RichEdit
 #include <msacm.h>						// konverze zvuku ACM
 #include "Resource.h"
+#include "GlobalContext.h"
 
 #define DOUBLE_INFINITY_VALUE       ((ULONGLONG)0x7ff0000000000000)
 
@@ -176,7 +177,6 @@ extern	CBuf		PetBuf;				// buffer dat programu
 extern	char		DATAsize[];			// buffer importů od překladače
 
 extern	CString		CommandLine;		// příkazový řádek
-extern	HINSTANCE	hInstance;			// instance programu
 extern	int			ScreenWidth;		// šířka klientské oblasti displeje (též v režimu DirectDraw)
 extern	int			ScreenHeight;		// výška klientské oblasti displeje (též v režimu DirectDraw)
 extern	int			ScreenWidth0;		// šířka videomódu displeje

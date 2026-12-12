@@ -646,7 +646,7 @@ bool D3GL0Start(int type)
 		wcl.lpfnWndProc = OpenGLWindowProc;
 		wcl.cbClsExtra = 0;
 		wcl.cbWndExtra = 0;
-		wcl.hInstance = hInstance;
+		wcl.hInstance = gBootstrapGlobals.hInstance;
 		wcl.hIcon = NULL;
 		wcl.hCursor = ::LoadCursor(NULL, IDC_ARROW);
 		wcl.hbrBackground = NULL;
@@ -666,7 +666,7 @@ bool D3GL0Start(int type)
 			D3DHeight,										// výška
 			MainFrame,										// rodič
 			NULL,											// menu
-			hInstance,										// instance
+			gBootstrapGlobals.hInstance,					// instance
 			NULL);											// parametry
 
 		if (D3GL0Win == NULL) return false;

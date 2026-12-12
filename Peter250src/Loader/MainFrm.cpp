@@ -457,8 +457,8 @@ bool MainFrameCreate()
 	wcl.lpfnWndProc = WindowProc;
 	wcl.cbClsExtra = 0;
 	wcl.cbWndExtra = 4;
-	wcl.hInstance = hInstance;
-	wcl.hIcon = ::LoadIcon(hInstance, MAKEINTRESOURCE(IDN_MAINFRAME));
+	wcl.hInstance = gBootstrapGlobals.hInstance;
+	wcl.hIcon = ::LoadIcon(gBootstrapGlobals.hInstance, MAKEINTRESOURCE(IDN_MAINFRAME));
 	wcl.hCursor = ::LoadCursor(NULL, IDC_ARROW);
 	wcl.hbrBackground = NULL;
 	wcl.lpszMenuName = NULL;
@@ -480,7 +480,7 @@ bool MainFrameCreate()
 		rc.bottom - rc.top,								// výška
 		NULL,											// rodič
 		NULL,											// menu
-		hInstance,										// instance
+		gBootstrapGlobals.hInstance,					// instance
 		NULL);											// parametry
 	if (MainFrame == NULL) return false;
 
@@ -513,9 +513,9 @@ bool MainFrameCreate()
 		IDN_STATUS);
 	if (StatusBar == NULL) return false;
 
-// načtení kurzorů myši
+	// load the mouse cursors
 	CurArrow = ::LoadCursor(0, MAKEINTRESOURCE(IDC_ARROW)); ASSERT(CurArrow != NULL);
-	CurArrow2 = ::LoadCursor(hInstance, MAKEINTRESOURCE(IDC_ARROW2)); ASSERT(CurArrow2 != NULL);
+	CurArrow2 = ::LoadCursor(gBootstrapGlobals.hInstance, MAKEINTRESOURCE(IDC_ARROW2)); ASSERT(CurArrow2 != NULL);
 	EmptyIconData.Cursor = CurArrow;
 
 // aktualizace klientské oblasti

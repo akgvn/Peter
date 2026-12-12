@@ -2,7 +2,6 @@
 #define WIN32_LEAN_AND_MEAN
 #define INITGUID
 #include "Main.h"
-#include "GlobalContext.h"
 
 BootstrapGlobals gBootstrapGlobals;
 
@@ -220,7 +219,6 @@ _PVFV	__xc_z[] = { NULL };
 // globální proměnné
 
 CString		CommandLine;				// příkazový řádek
-HINSTANCE	hInstance = NULL;			// instance programu
 int			ScreenWidth;				// šířka klientské oblasti displeje (též v režimu DirectDraw)
 int			ScreenHeight;				// výška klientské oblasti displeje (též v režimu DirectDraw)
 int			ScreenWidth0;				// šířka videomódu displeje
@@ -515,8 +513,8 @@ void WinMainCRTStartup()
 	gBootstrapGlobals.OSVersionInfo.dwOSVersionInfoSize = sizeof(OSVERSIONINFO);
 	::GetVersionEx(&gBootstrapGlobals.OSVersionInfo);
 
-// handle instance programu
-	hInstance = ::GetModuleHandle(NULL);
+	// get the executable instance handle
+	gBootstrapGlobals.hInstance = ::GetModuleHandle(NULL);
 
 // detekce implicitní znakové sady
 	int acp = ::GetACP();
@@ -677,9 +675,9 @@ ACPSET:
 // "initialization of global objects"
 	InitTerm(__xc_a, __xc_z);
 
-// načtení jména tohoto programu
+	// get the executable file name
 	TCHAR buf[_MAX_PATH];
-	::GetModuleFileName(hInstance, buf, _MAX_PATH);
+	::GetModuleFileName(gBootstrapGlobals.hInstance, buf, _MAX_PATH);
 	ExeFileName = buf;
 
 // inicializace standardního záhlaví BMP
@@ -735,12 +733,12 @@ ACPSET:
 // vygenerování tabulky pro import palet Windows do vlatních barev
 	StdPalImport = (BYTE*)MemGet(64 * 64 * 64);		// tabulka pro import palet
 
-// načtení tabulky importu palet
-	HRSRC hRes = ::FindResource(hInstance, MAKEINTRESOURCE(IDN_PALIMP), _T("LOADER"));
-	HGLOBAL hData = ::LoadResource(hInstance, hRes);
+	// load the palette import table
+	HRSRC hRes = ::FindResource(gBootstrapGlobals.hInstance, MAKEINTRESOURCE(IDN_PALIMP), _T("LOADER"));
+	HGLOBAL hData = ::LoadResource(gBootstrapGlobals.hInstance, hRes);
 	ASSERT((hRes != NULL) && (hData != NULL));
 	if ((hRes == NULL) || (hData == NULL)) Exit(EXITCODE_LOADRES);
-	DeKomp(StdPalImport, 64*64*64, (BYTE*)::LockResource(hData)+6, ::SizeofResource(hInstance, hRes)-6);
+	DeKomp(StdPalImport, 64*64*64, (BYTE*)::LockResource(hData)+6, ::SizeofResource(gBootstrapGlobals.hInstance, hRes)-6);
 
 // vytvoření konverzní tabulky palet pro ímport souborů BMP
 	KonvPal = (BYTE*)MemGet(256);			// konverzní tabulka palet
@@ -833,7 +831,7 @@ ACPSET:
 	CommandLine = ::GetCommandLine();
 
 // inicializace bufferu dat
-	PetAdr = (PETHEAD*)((DWORD)hInstance + *(DWORD*)DATAsize);
+	PetAdr = (PETHEAD*)((DWORD)gBootstrapGlobals.hInstance + *(DWORD*)DATAsize);
 	PetSize = *((long*)DATAsize + 1);
 
 #if defined(_DEBUG)

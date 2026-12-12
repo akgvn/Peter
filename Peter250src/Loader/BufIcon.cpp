@@ -708,8 +708,8 @@ HICON CIcon::HIcon()
 		if (SaveFile(name))
 		{
 
-// vytvoření ikony
-			pData->HIcon = ::ExtractIcon(hInstance, name, 0);
+			// create the icon
+			pData->HIcon = ::ExtractIcon(gBootstrapGlobals.hInstance, name, 0);
 
 // chyba
 			if ((int)pData->HIcon == 1) pData->HIcon = NULL;
@@ -826,8 +826,8 @@ HCURSOR CIcon::Cursor()
 			dstxor -= 2*ICONWIDTH/8;
 		}
 
-// vytvoření kurzoru
-		pData->Cursor = ::CreateCursor(hInstance, hotX, hotY, ICONWIDTH, ICONHEIGHT, dstAND, dstXOR);
+		// create the cursor
+		pData->Cursor = ::CreateCursor(gBootstrapGlobals.hInstance, hotX, hotY, ICONWIDTH, ICONHEIGHT, dstAND, dstXOR);
 		ASSERT(pData->Cursor != NULL);
 
 // zrušení bufferů

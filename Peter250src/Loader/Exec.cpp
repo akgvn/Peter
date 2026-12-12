@@ -2737,7 +2737,7 @@ void WindowNew(int typ, int styl)
 		item->Height,									// výška
 		parent->Wnd,									// rodič
 		NULL,											// menu
-		hInstance,										// instance
+		gBootstrapGlobals.hInstance,					// instance
 		NULL);											// parametry
 
 	::SetWindowLong(item->Wnd, 0, WindowID);
@@ -3029,7 +3029,7 @@ void WindowItemNew(int typ, CString& classname, int width, int height, int style
 		height,							// výška
 		parent->Wnd,					// rodič
 		(HMENU)WindowID,				// identifikace
-		hInstance,						// instance
+		gBootstrapGlobals.hInstance,	// instance
 		NULL);							// parametry
 
 // inicializace prvku
