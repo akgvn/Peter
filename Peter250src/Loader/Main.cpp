@@ -18,8 +18,6 @@ char DATAsize[] =									// buffer importů od překladače
 //////////////////////////////////////////////////////////////////////////////
 // language settings
 
-int		JazykDef = JAZYKENG;			// implicitní jazyk
-
 int		JazykDefImp = 0;				// implicitní importovaný jazyk
 
 int		Jazyk = JAZYKENG;				// aktuální jazyk
@@ -166,6 +164,7 @@ BootstrapGlobals gBootstrapGlobals =
 										_T("Sorry, this program will be terminated due to the insufficient memory!"),
 	},
 	DEFAULT_CHARSET, // CharSet
+	JAZYKENG, // JazykDef
 };
 
 LPCTSTR ProductKey0 = _T("Software\\Gemtree Software\\Peter");
@@ -599,12 +598,12 @@ ACPSET:
 		{
 			if (gBootstrapGlobals.JazykInfo[ll].LangID == (int)num)
 			{
-				JazykDef = ll;
+				gBootstrapGlobals.JazykDef = ll;
 				break;
 			}
 		}
 
-		InitLang(JazykDef);
+		InitLang(gBootstrapGlobals.JazykDef);
 	}
 
 	// resolve GetDiskFreeSpaceEx on Windows 95 OSR2 and later, or Windows NT

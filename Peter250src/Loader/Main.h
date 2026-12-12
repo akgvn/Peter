@@ -222,8 +222,6 @@ extern	HWND		PrevWindow;			// předešlé aktivní okno
 //////////////////////////////////////////////////////////////////////////////
 // language settings
 
-extern	int		JazykDef;				// implicitní jazyk
-
 extern	int		JazykDefImp;			// implicitní importovaný jazyk
 
 extern	int		Jazyk;					// aktuální jazyk

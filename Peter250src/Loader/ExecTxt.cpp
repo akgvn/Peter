@@ -731,17 +731,17 @@ void _fastcall FGetAlias(CString& text)
 	int pos = text.RevFind(_T('.'));
 	if (pos >= 0) text.Delete(pos);
 
-// test souboru ALIASES.INI
+	// try the active language, the default and English first in ALIASES.INI
 	if ((int)::GetFileAttributes(AliasName) != -1)
 	{
 		if (!ReadAlias(text, Jazyk) &&
-			!ReadAlias(text, JazykDef) &&
+			!ReadAlias(text, gBootstrapGlobals.JazykDef) &&
 			!ReadAlias(text, JAZYKENG))
 		{
 			for (int i = 0; i < JAZYKNUM; i++)
 			{
 				if ((i != Jazyk) &&
-					(i != JazykDef) &&
+					(i != gBootstrapGlobals.JazykDef) &&
 					(i != JAZYKENG))
 				{
 					if (ReadAlias(text, i)) break;

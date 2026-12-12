@@ -7864,7 +7864,7 @@ void FSetUserFont()
 }
 
 /////////////////////////////////////////////////////////////////////////////
-// nastavení jazyku
+// set the active language, falling back to the default
 
 void FSetLanguage()
 {
@@ -7872,7 +7872,7 @@ void FSetLanguage()
 
 	if (langID == (int)LangID) return;
 
-	Jazyk = JazykDef;
+	Jazyk = gBootstrapGlobals.JazykDef;
 
 	for (int ll = 0; ll < JAZYKNUM; ll++)
 	{
