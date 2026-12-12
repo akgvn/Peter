@@ -622,8 +622,8 @@ ACPSET:
 	::InitializeCriticalSection(&gBootstrapGlobals.ExitCriticalSection);
 #endif
 
-// inicializace správce paměti
-	if (!MemInit()) 
+	// initialise the memory manager
+	if (!MemInit())
 	{
 		Exit(EXITCODE_MEMERR);
 	}
@@ -923,7 +923,7 @@ void Exit(DWORD code)
 		::FreeLibrary(gBootstrapGlobals.KernLibrary);
 	}
 
-// ukončení správce paměti
+	// shut down the memory manager
 	MemTerm();
 
 #ifdef _MT

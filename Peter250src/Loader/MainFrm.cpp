@@ -3013,11 +3013,11 @@ void AktPrevWindow()
 
 
 /////////////////////////////////////////////////////////////////////////////
-// obsluha zpráv okna
+// handle window messages
 
 LRESULT CALLBACK WindowProc(HWND hWnd, UINT nMsg, WPARAM wParam, LPARAM lParam)
 {
-	if (!MemoryOK)
+	if (!gBootstrapGlobals.MemoryOK)
 	{
 		return ::DefWindowProc(hWnd, nMsg, wParam, lParam);
 	}

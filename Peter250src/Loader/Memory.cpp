@@ -75,11 +75,7 @@ typedef struct REGION_
 
 
 /////////////////////////////////////////////////////////////////////////////
-// proměnné
-
-bool MemoryOK = false;					// příznak platného správce paměti
-
-// popisovače datových modulů
+// allocation size classes
 static	MODUL	Modul[12] = {
 					NULL,	NULL,	0x0008,
 					NULL,	NULL,	0x0010,
@@ -141,8 +137,8 @@ bool MemInit()
 
 	// skip the system address range before allocating the first region
 	gBootstrapGlobals.NextRegion = REGSYSTEM;
-	MemoryOK = NewRegion();
-	return MemoryOK;
+	gBootstrapGlobals.MemoryOK = NewRegion();
+	return gBootstrapGlobals.MemoryOK;
 }
 
 
@@ -151,7 +147,7 @@ bool MemInit()
 
 void MemTerm()
 {
-	MemoryOK = false;
+	gBootstrapGlobals.MemoryOK = false;
 
 	// check whether the heap has already been destroyed
 	ASSERT(gBootstrapGlobals.hHeap != NULL);

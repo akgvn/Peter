@@ -6,10 +6,8 @@
 \***************************************************************************/
 
 
-extern bool MemoryOK;			// příznak platného správce paměti
-
 /////////////////////////////////////////////////////////////////////////////
-// inicializace správce paměti
+// initialise the memory manager
 
 bool MemInit();
 

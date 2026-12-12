@@ -44,6 +44,7 @@ struct BootstrapGlobals
 	int NextRegion; // next region index to try
 	REGION_* ResRegion; // spare region, or NULL
 	PAGE_* FreePage; // head of the unassigned page list
+	bool MemoryOK; // memory manager is ready
 };
 
 extern BootstrapGlobals gBootstrapGlobals;
