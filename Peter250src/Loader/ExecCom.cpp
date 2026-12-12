@@ -7872,18 +7872,18 @@ void FSetLanguage()
 
 	if (langID == (int)LangID) return;
 
-	Jazyk = gBootstrapGlobals.JazykDef;
+	gBootstrapGlobals.Jazyk = gBootstrapGlobals.JazykDef;
 
 	for (int ll = 0; ll < JAZYKNUM; ll++)
 	{
 		if (gBootstrapGlobals.JazykInfo[ll].LangID == langID)
 		{
-			Jazyk = ll;
+			gBootstrapGlobals.Jazyk = ll;
 			break;
 		}
 	}
 
-	InitLang(Jazyk);
+	InitLang(gBootstrapGlobals.Jazyk);
 	InitKeyb();
 
 	// set up the language text pointers
@@ -7969,9 +7969,9 @@ void FSetAlias()
 		return;
 	}
 
-// příprava aliases
+	// prepare aliases for the active language
 	InitAlias(FileWrite);
-	InitAliasGroup(Jazyk);
+	InitAliasGroup(gBootstrapGlobals.Jazyk);
 
 // zápis aliases
 	int res;

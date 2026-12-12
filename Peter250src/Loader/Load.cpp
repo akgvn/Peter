@@ -560,9 +560,9 @@ void LoadSprite(PETPROG* prog, PETPROG2* prog2, int num)
 
 CString LoadText0()
 {
-// nalezení adresy textu
+	// look up the text in the active language, then try the fallbacks
 	int lan;
-	char* data = JazykUkaz[Jazyk];
+	char* data = JazykUkaz[gBootstrapGlobals.Jazyk];
 	if ((data == NULL) || (*(long*)data == 0))
 	{
 		data = JazykUkaz[JazykDefImp];

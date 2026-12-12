@@ -734,13 +734,13 @@ void _fastcall FGetAlias(CString& text)
 	// try the active language, the default and English first in ALIASES.INI
 	if ((int)::GetFileAttributes(AliasName) != -1)
 	{
-		if (!ReadAlias(text, Jazyk) &&
+		if (!ReadAlias(text, gBootstrapGlobals.Jazyk) &&
 			!ReadAlias(text, gBootstrapGlobals.JazykDef) &&
 			!ReadAlias(text, JAZYKENG))
 		{
 			for (int i = 0; i < JAZYKNUM; i++)
 			{
-				if ((i != Jazyk) &&
+				if ((i != gBootstrapGlobals.Jazyk) &&
 					(i != gBootstrapGlobals.JazykDef) &&
 					(i != JAZYKENG))
 				{
@@ -844,7 +844,7 @@ BOOL CALLBACK DialogTextProc(HWND hWnd, UINT nMsg, WPARAM wParam, LPARAM lParam)
 			DialogText3.SetDialogText(hWnd, IDC_TEXT3);
 			DialogTextPar.SetDialogText(hWnd, IDC_EDIT);
 			CString txt;
-			txt = gBootstrapGlobals.JazykInfo[Jazyk].CancelTxt;
+			txt = gBootstrapGlobals.JazykInfo[gBootstrapGlobals.Jazyk].CancelTxt;
 			txt.SetDialogText(hWnd, IDCANCEL);
 		}
 		return TRUE;
@@ -1031,7 +1031,7 @@ void _fastcall FDialogOpenSave(CString& text, bool save)
 		// default file filter label
 		if (radek.IsEmpty())
 		{
-			radek = gBootstrapGlobals.JazykInfo[Jazyk].AllFilesTxt;
+			radek = gBootstrapGlobals.JazykInfo[gBootstrapGlobals.Jazyk].AllFilesTxt;
 			radek += _T(" (*.*)");
 		}
 

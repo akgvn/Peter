@@ -15,6 +15,7 @@ struct BootstrapGlobals
 	JAZYKINFO JazykInfo[JAZYKNUM]; // language definitions and program text tables
 	DWORD CharSet; // active font character set
 	int JazykDef; // default language
+	int Jazyk; // active language
 
 	// Remaining fields start at zero.
 	int VerzeOS; // system version

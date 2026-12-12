@@ -185,7 +185,7 @@ void MemTerm()
 
 void MemErr()
 {
-	const JAZYKINFO& language = gBootstrapGlobals.JazykInfo[Jazyk];
+	const JAZYKINFO& language = gBootstrapGlobals.JazykInfo[gBootstrapGlobals.Jazyk];
 	::MessageBox(NULL, language.MemErrText, language.MemErrNadp, MB_OK | MB_ICONSTOP);
 	Exit(EXITCODE_MEMERR);
 }
