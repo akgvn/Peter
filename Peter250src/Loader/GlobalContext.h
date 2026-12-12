@@ -37,6 +37,7 @@ struct BootstrapGlobals
 	int MainFrameY; // vertical centre of the main window
 #ifdef _MT
 	CRITICAL_SECTION ExitCriticalSection; // serialises shutdown
+	CRITICAL_SECTION MemoryCriticalSection; // protects the allocator
 #endif
 	HANDLE hHeap; // private heap
 	char* UsedRegion; // region usage flags

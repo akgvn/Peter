@@ -16,10 +16,6 @@
 #define HEAPSERIALIZE HEAP_NO_SERIALIZE	// vypnutí serializace, není-li vícevláknový režim
 #endif
 
-#ifdef _MT
-static	CRITICAL_SECTION	MemoryCriticalSection;	// kritická sekce pro správce paměti
-#endif
-
 /////////////////////////////////////////////////////////////////////////////
 // konstanty - velikosti musí být mocnina 2 !
 
@@ -145,9 +141,9 @@ bool MemInit()
 		HEAP_ZERO_MEMORY | HEAPSERIALIZE, MAXREGS);
 	if (gBootstrapGlobals.UsedRegion == NULL) return false;
 
-// inicializace uzamykání přístupu k paměti
 #ifdef _MT
-	::InitializeCriticalSection(&MemoryCriticalSection);
+	// initialise the allocator lock
+	::InitializeCriticalSection(&gBootstrapGlobals.MemoryCriticalSection);
 #endif
 
 // vytvoření prvního regionu (pro zkoušku paměti)
@@ -170,9 +166,9 @@ void MemTerm()
 	::HeapDestroy(gBootstrapGlobals.hHeap);
 	gBootstrapGlobals.hHeap = NULL;
 
-// uvolnění uzamykání přístupu k paměti
 #ifdef _MT
-	::DeleteCriticalSection(&MemoryCriticalSection);
+	// dispose of the allocator lock
+	::DeleteCriticalSection(&gBootstrapGlobals.MemoryCriticalSection);
 #endif
 }
 
@@ -203,9 +199,8 @@ void* _fastcall MemGet(int size)
 	if (size <= PAGESIZE)
 	{
 
-// uzamknutí přístupu k paměti
 #ifdef _MT
-		::EnterCriticalSection(&MemoryCriticalSection);
+		::EnterCriticalSection(&gBootstrapGlobals.MemoryCriticalSection);
 #endif
 
 // určení modulu velikosti prvku
@@ -219,9 +214,8 @@ void* _fastcall MemGet(int size)
 		result = (void*)NewItem(modul);
 		ASSERT(result != NULL);
 
-// odemknutí přístupu k paměti
 #ifdef _MT
-		::LeaveCriticalSection(&MemoryCriticalSection);
+		::LeaveCriticalSection(&gBootstrapGlobals.MemoryCriticalSection);
 #endif
 	}
 
@@ -252,9 +246,8 @@ void _fastcall MemFree(void* adr)
 		return;
 	}
 
-// uzamknutí přístupu k paměti
 #ifdef _MT
-	::EnterCriticalSection(&MemoryCriticalSection);
+	::EnterCriticalSection(&gBootstrapGlobals.MemoryCriticalSection);
 #endif
 
 // příprava ukazatelů
@@ -277,9 +270,8 @@ void _fastcall MemFree(void* adr)
 		}
 	}
 
-// odemknutí přístupu k paměti
 #ifdef _MT
-	::LeaveCriticalSection(&MemoryCriticalSection);
+	::LeaveCriticalSection(&gBootstrapGlobals.MemoryCriticalSection);
 #endif
 }
 
