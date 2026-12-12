@@ -215,7 +215,6 @@ _PVFV	__xc_z[] = { NULL };
 // globální proměnné
 
 CString		CommandLine;				// příkazový řádek
-int			TimerConst;					// konstanta pro časovač (pro 55 ms)
 
 
 DWORD		ReturnCode = EXITCODE_OK;	// návratový kód (pro operaci OK)
@@ -630,9 +629,9 @@ ACPSET:
 
 	// timer setup
 	if (gBootstrapGlobals.VerzeOS > 0)
-		TimerConst = 60;			// timer for (Windows) NT
+		gBootstrapGlobals.TimerConst = 60; // timer for Windows NT
 	else
-		TimerConst = 30;			// timer for (Windows) 95
+		gBootstrapGlobals.TimerConst = 30; // timer for Windows 95
 
 // inicializace generátoru náhory
 	SYSTEMTIME systime;

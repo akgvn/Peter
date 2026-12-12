@@ -45,6 +45,7 @@ struct BootstrapGlobals
 	REGION_* ResRegion; // spare region, or NULL
 	PAGE_* FreePage; // head of the unassigned page list
 	bool MemoryOK; // memory manager is ready
+	int TimerConst; // window timer interval in milliseconds
 };
 
 extern BootstrapGlobals gBootstrapGlobals;

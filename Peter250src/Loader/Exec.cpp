@@ -7305,8 +7305,8 @@ void Exec()
 // požadavek k překreslení okna
 	AktAllIcon();				// aktualizovat všechny ikony
 
-// inicializace časovače
-	TimerID = ::SetTimer(MainFrame, 543, TimerConst, NULL);
+	// start the window timer
+	TimerID = ::SetTimer(MainFrame, 543, gBootstrapGlobals.TimerConst, NULL);
 
 // obsluha hlavní funkce
 	ExecItem = ProgBuf + ProgStart;	// startovací adresa

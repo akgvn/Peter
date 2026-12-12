@@ -177,7 +177,6 @@ extern	CBuf		PetBuf;				// buffer dat programu
 extern	char		DATAsize[];			// buffer importů od překladače
 
 extern	CString		CommandLine;		// příkazový řádek
-extern	int			TimerConst;			// konstanta pro časovač (pro 55 ms)
 
 extern	DWORD		ReturnCode;			// návratový kód (pro operaci OK)
 
