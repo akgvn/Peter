@@ -11,6 +11,8 @@ struct BootstrapGlobals
 {
 };
 
+extern BootstrapGlobals gBootstrapGlobals;
+
 // This will eventually probably own all mutable state, and we'll be passing this
 // around as `GlobalContext& ctx` to all functions.
 struct GlobalContext

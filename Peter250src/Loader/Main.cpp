@@ -2,6 +2,9 @@
 #define WIN32_LEAN_AND_MEAN
 #define INITGUID
 #include "Main.h"
+#include "GlobalContext.h"
+
+BootstrapGlobals gBootstrapGlobals;
 
 //////////////////////////////////////////////////////////////////////////////
 // sekce programu Petříka
