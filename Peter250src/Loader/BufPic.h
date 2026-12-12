@@ -7,41 +7,6 @@
 
 
 /////////////////////////////////////////////////////////////////////////////
-// struktura položky dat obrázku - (64 bajtů + data) nebo (24 bajtů + data)
-
-typedef struct PICTUREDATA_
-{
-	long	Refer;					// (4) čítač referencí na obrázek
-	long	Param;					// (4) parametry (průhlednost, komprese)
-	long	Width;					// (4) šířka obrázku v bodech
-	long	Height;					// (4) výška obrázku v linkách
-	BYTE*	Data;					// (4) ukazatel na data (velikost Width*Height)
-
-#ifndef _MINI
-	long	TextInx;				// (4) index textury v bufferu textur (-1 = není)
-	long	TextWidth;				// (4) šířka textury, platné pokud TextData!=NULL
-	long	TextHeight;				// (4) výška textury, platné pokud TextData!=NULL
-	long	TextIsMip;				// (4) vygenerováno s mipmaps
-	long	TextMipMaps;			// (4) počet vygenerovaných mipmaps, platné pokud TextData!=NULL
-									//	  (v datech uloženy sekvenčně za sebou až po rozměr 1x1)
-	long	TextDevType;			// (4) typ použitého zařízení, platné pokud TextData!=NULL
-									//			( = D3DIntAkt*100 + D3DDevAkt)
-	BOOL	TextTrans;				// (4) textura obsahuje průhlednou barvu
-
-	BYTE*	TextData;				// (4) data textury ve formátu D3DFMT_A8R8G8B8, 32 bitů (NULL=nejsou vytvořena)
-	BYTE*	TextDataRGBA;			// (4) data textury ve formátu RGBA, 32 bitů (pro OpenGL)
-	BYTE*	TextDataR8G8B8;			// (4) data textury ve formátu D3DFMT_R8G8B8, 24 bitů
-	BYTE*	TextDataR5G6B5;			// (4) data textury ve formátu D3DFMT_R5G6B5, 16 bitů
-	BYTE*	TextDataA1R5G5B5;		// (4) data textury ve formátu D3DFMT_A1R5G5B5, 16 bitů
-	BYTE*	TextDataA4R4G4B4;		// (4) data textury ve formátu D3DFMT_A4R4G4B4, 16 bitů
-	double	TextSmooth;				// (8) aktuální zjemnění textury (nastaveno při prvním použití jako textura)
-									//     (0=data jsou ze souboru a nesmí se proto rušit)
-#else
-	long	res;					// (4) zarovnání dat
-#endif // _MINI
-
-} PICTUREDATA;
-
 // Podporované formáty textur (příkazem CreateTexture):
 //	D3DFMT_A8R8G8B8	(32 bitů s alpha)
 //	D3DFMT_X8R8G8B8 (32 bitů)
@@ -63,8 +28,6 @@ typedef struct PICTUREDATA_
 #else  // _MINI
 #define SIZEOFPICTUREDATA	(4*sizeof(long) + sizeof(BYTE*) + sizeof(long))
 #endif // _MINI
-
-extern PICTUREDATA EmptyPictureData;	// data prázdného obrázku
 
 
 /////////////////////////////////////////////////////////////////////////////
@@ -177,9 +140,9 @@ public:
 // vyprázdnění obrázku (uvolnění dat)
 	void Empty();
 
-// test, zda je obrázek prázdný
-	inline BOOL IsEmpty() { return ((DWORD)pData == (DWORD)&EmptyPictureData); };
-	inline BOOL IsNotEmpty() { return ((DWORD)pData != (DWORD)&EmptyPictureData); };
+	// test for the shared empty picture
+	inline BOOL IsEmpty() { return pData == &gBootstrapGlobals.EmptyPictureData; };
+	inline BOOL IsNotEmpty() { return pData != &gBootstrapGlobals.EmptyPictureData; };
 
 // vytvoření nového obrázku (připraveno k zápisu, data jsou náhodná)
 	void New(int width, int height);

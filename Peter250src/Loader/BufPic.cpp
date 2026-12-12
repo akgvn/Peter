@@ -8,36 +8,6 @@
 \***************************************************************************/
 
 
-/////////////////////////////////////////////////////////////////////////////
-// inicializační prázdný obrázek (modifikuje se počet referencí!)
-
-// Prázdný obrázek musí mít rozměry ICONSIZE kvůli vytvoření nového sprajtu!
-
-#ifndef _MINI
-PICTUREDATA	EmptyPictureData		= {	1,					// čítač referencí
-										PicParamNone,		// parametry
-										ICONWIDTH,			// šířka
-										ICONHEIGHT,			// výška
-										NULL,				// adresa dat
-										-1,					// index textury
-										0,					// šířka textury
-										0,					// výška textury
-										0,					// je mipmap
-										0,					// počet mipmap
-										0,					// typ zařízení
-										TRUE,				// textura obsahuje průhlednou barvu
-										NULL,				// data textury
-										NULL,				// data textury RGBA
-										NULL,				// data textury R8G8B8
-										NULL,				// data textury R5G6B5
-										NULL,				// data textury A1R5G5B5
-										NULL,				// data textury A4R4G4B4
-										0,					// zjemnění
-									};
-#else // _MINI
-PICTUREDATA	EmptyPictureData		= { 1, PicParamNone, ICONWIDTH, ICONHEIGHT, NULL, 0 };
-#endif // _MINI
-
 int		AviWidth = 384;				// šířka AVI
 int		AviHeight = 288;			// výška AVI
 
@@ -100,11 +70,11 @@ void _fastcall CPicture::Detach()
 }
 
 /////////////////////////////////////////////////////////////////////////////
-// konstruktor a destruktor
+// constructor and destructor
 
 CPicture::CPicture() 
 { 
-	Attach(&EmptyPictureData); 
+	Attach(&gBootstrapGlobals.EmptyPictureData);
 };
 
 CPicture::CPicture(const CPicture& src) 
@@ -124,11 +94,11 @@ CPicture::~CPicture()
 
 
 /////////////////////////////////////////////////////////////////////////////
-// statický konstruktor a destruktor
+// explicit initialisation and cleanup
 
 void CPicture::Init()
 { 
-	Attach(&EmptyPictureData); 
+	Attach(&gBootstrapGlobals.EmptyPictureData);
 };
 
 void CPicture::Init(PICTUREDATA* data)
@@ -431,7 +401,7 @@ void CPicture::CopyWrite()
 void CPicture::Empty()
 { 
 	Detach(); 
-	Attach(&EmptyPictureData); 
+	Attach(&gBootstrapGlobals.EmptyPictureData);
 }
 
 

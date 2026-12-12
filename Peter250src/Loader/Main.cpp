@@ -177,6 +177,15 @@ BootstrapGlobals gBootstrapGlobals =
 		{ NULL, NULL, 0x4000 }
 	},
 	{ 1, PicParamNone, NULL, NULL, 0, NULL }, // EmptyIconData
+	{ // EmptyPictureData must be icon-sized for new sprites
+		1, PicParamNone, ICONWIDTH, ICONHEIGHT, NULL,
+#ifndef _MINI
+		-1, 0, 0, 0, 0, 0, TRUE, // no texture yet; transparent
+		NULL, NULL, NULL, NULL, NULL, NULL, 0
+#else
+		0 // alignment padding
+#endif
+	},
 };
 
 LPCTSTR ProductKey0 = _T("Software\\Gemtree Software\\Peter");
@@ -654,8 +663,10 @@ ACPSET:
 	// allocate and clear the shared empty icon
 	gBootstrapGlobals.EmptyIconData.Data = (BYTE*)MemGet(ICONSIZE);
 	MemFill(gBootstrapGlobals.EmptyIconData.Data, ICONSIZE, BackCol);
-	EmptyPictureData.Data = (BYTE*)MemGet(ICONSIZE);
-	MemFill(EmptyPictureData.Data, ICONSIZE, BackCol);
+
+	// allocate and clear the shared empty picture
+	gBootstrapGlobals.EmptyPictureData.Data = (BYTE*)MemGet(ICONSIZE);
+	MemFill(gBootstrapGlobals.EmptyPictureData.Data, ICONSIZE, BackCol);
 
 // inicializace obsluhy sprajtů
 	InitSprite();
