@@ -41,6 +41,7 @@ struct BootstrapGlobals
 #endif
 	HANDLE hHeap; // private heap
 	char* UsedRegion; // region usage flags
+	int NextRegion; // next region index to try
 };
 
 extern BootstrapGlobals gBootstrapGlobals;

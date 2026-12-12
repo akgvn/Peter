@@ -80,7 +80,6 @@ typedef struct REGION_
 bool MemoryOK = false;					// příznak platného správce paměti
 
 // region management
-static	int		NextRegion = REGSYSTEM;	// index příště přidělovaného regionu
 static	REGION*	ResRegion = NULL;		// rezervní region (NULL=není)
 
 // obsluha nepřipojených stránek (následuje řetězec pomocí NextPage)
@@ -146,7 +145,8 @@ bool MemInit()
 	::InitializeCriticalSection(&gBootstrapGlobals.MemoryCriticalSection);
 #endif
 
-// vytvoření prvního regionu (pro zkoušku paměti)
+	// skip the system address range before allocating the first region
+	gBootstrapGlobals.NextRegion = REGSYSTEM;
 	MemoryOK = NewRegion();
 	return MemoryOK;
 }
@@ -613,19 +613,19 @@ static bool NewRegion()
 	char*	used;						// ukazatel použitých regionů
 	int i;								// pomocný čítač
 
-// nalezení nepoužitého regionu
+	// find an unused region
 	for (i = NUMREGS;  i > 0; i--)
 	{
 
-// adresa zkoušeného regionu
-		region = (REGION*)(void*)(NextRegion*REGSIZE); // adresa regionu
-		used = &gBootstrapGlobals.UsedRegion[NextRegion]; // region usage flag
+		// look up the candidate region and its usage flag
+		region = (REGION*)(void*)(gBootstrapGlobals.NextRegion*REGSIZE);
+		used = &gBootstrapGlobals.UsedRegion[gBootstrapGlobals.NextRegion];
 
-// posun indexu příštího regionu
-		NextRegion++;				// zvýšení indexu regionu
-		if (NextRegion >= REGSYSTEM+NUMREGS)
+		// wrap around at the end of the managed address range
+		gBootstrapGlobals.NextRegion++;
+		if (gBootstrapGlobals.NextRegion >= REGSYSTEM+NUMREGS)
 		{
-			NextRegion = REGSYSTEM;
+			gBootstrapGlobals.NextRegion = REGSYSTEM;
 		}
 		
 // test, zda je region použitý		
