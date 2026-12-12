@@ -18,6 +18,7 @@ struct BootstrapGlobals
 	int Jazyk; // active language
 	DWORD LangID; // active language ID
 	DWORD CodePage; // active text code page
+	char Carka; // decimal separator
 
 	// Remaining fields start at zero.
 	int VerzeOS; // system version

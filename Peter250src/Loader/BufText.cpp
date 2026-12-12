@@ -1461,7 +1461,7 @@ void CString::Double(double num)
 			if ((expI <= 0) && (digits <= 0)) break;
 			if (expI == 0)
 			{
-				*dst = Carka;
+				*dst = gBootstrapGlobals.Carka;
 				dst++;
 			}
 			expI--;
@@ -1474,7 +1474,7 @@ void CString::Double(double num)
 	{
 		*dst = '0';
 		dst++;
-		*dst = Carka;
+		*dst = gBootstrapGlobals.Carka;
 		dst++;
 
 		expI++;
@@ -1502,7 +1502,7 @@ void CString::Double(double num)
 
 		if (digits > 0)
 		{
-			*dst = Carka;
+			*dst = gBootstrapGlobals.Carka;
 			dst++;
 
 			for (; digits > 0; digits--)
