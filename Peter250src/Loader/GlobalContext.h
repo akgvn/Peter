@@ -43,6 +43,7 @@ struct BootstrapGlobals
 	char* UsedRegion; // region usage flags
 	int NextRegion; // next region index to try
 	REGION_* ResRegion; // spare region, or NULL
+	PAGE_* FreePage; // head of the unassigned page list
 };
 
 extern BootstrapGlobals gBootstrapGlobals;

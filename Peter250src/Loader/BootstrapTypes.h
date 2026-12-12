@@ -53,3 +53,4 @@ typedef BOOL (WINAPI *GETDISKFREESPACEEX) (LPCSTR, __int64*, __int64*, __int64*)
 #endif
 
 struct REGION_;
+struct PAGE_;

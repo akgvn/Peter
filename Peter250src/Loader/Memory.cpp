@@ -79,9 +79,6 @@ typedef struct REGION_
 
 bool MemoryOK = false;					// příznak platného správce paměti
 
-// obsluha nepřipojených stránek (následuje řetězec pomocí NextPage)
-static	PAGE*	FreePage = NULL;		// první nepřipojená stránka (NULL=není)
-
 // popisovače datových modulů
 static	MODUL	Modul[12] = {
 					NULL,	NULL,	0x0008,
@@ -468,8 +465,8 @@ static void DelItem(MODUL* modul, ITEM* item)
 
 static bool NewPage(MODUL* modul)
 {
-// zajištění připojitelné stránky
-	if (FreePage == NULL)
+	// allocate a region if the free list is empty
+	if (gBootstrapGlobals.FreePage == NULL)
 	{
 		if (!NewRegion())
 		{
@@ -477,8 +474,8 @@ static bool NewPage(MODUL* modul)
 		}
 	}
 
-// určení adresy dat připojované stránky
-	PAGE* page = FreePage;				// připojovaná stránka
+	// locate the data for the first free page
+	PAGE* page = gBootstrapGlobals.FreePage;
 	REGION* region = (REGION*)((DWORD)page & ~(REGSIZE-1)); // adresa regionu
 	DATA* data = (DATA*)((DWORD)region + 
 		((DWORD)page & (REGSIZE-1)) * (sizeof(DATA)/sizeof(PAGE))); // data
@@ -497,9 +494,9 @@ static bool NewPage(MODUL* modul)
 		gBootstrapGlobals.ResRegion = NULL;
 	}
 
-// vyřazení stránky z řetězce nepřipojených stránek
+	// unlink the page from the free list
 	PAGE* nextpage = page->NextPage;
-	FreePage = nextpage;
+	gBootstrapGlobals.FreePage = nextpage;
 	if (nextpage != NULL)
 	{
 		nextpage->PrevPage = NULL;
@@ -575,14 +572,14 @@ static void DelPage(MODUL* modul)
 // odpojení stránky
 	VERIFY (::VirtualFree(data, PAGESIZE, MEM_DECOMMIT));
 
-// napojení stránky do řetězce nepřipojených stránek
+	// return the page to the free list
 	page->PrevPage = NULL;
-	page->NextPage = FreePage;
-	if (FreePage != NULL)
+	page->NextPage = gBootstrapGlobals.FreePage;
+	if (gBootstrapGlobals.FreePage != NULL)
 	{
-		FreePage->PrevPage = page;
+		gBootstrapGlobals.FreePage->PrevPage = page;
 	}
-	FreePage = page;
+	gBootstrapGlobals.FreePage = page;
 	
 	// keep only the most recently emptied region in reserve
 	region->Used--;
@@ -650,7 +647,7 @@ static bool NewRegion()
 				gBootstrapGlobals.ResRegion = region;
 				region->Used = 0;		// čítač použitých stránek
 
-// napojení stránek do řetězce nepřipojených stránek
+				// prepend the new region's pages to the free list
 				page = NULL;
 				nextpage = region->Pages;
 				for (i = DATAPAGES; i > 0; i--)
@@ -661,8 +658,8 @@ static bool NewRegion()
 					page->PrevPage = prevpage;
 					page->NextPage = nextpage;
 				}
-				page->NextPage = FreePage;
-				FreePage = region->Pages;
+				page->NextPage = gBootstrapGlobals.FreePage;
+				gBootstrapGlobals.FreePage = region->Pages;
 				return true;
 			}
 		}
@@ -680,7 +677,7 @@ static void DelRegion()
 	if (region == NULL) return;
 	gBootstrapGlobals.ResRegion = NULL;
 
-// odpojení stránek z řetězce nepřipojených stránek
+	// remove the region's pages from the free list
 	PAGE* page = region->Pages;
 	PAGE* nextpage;
 	PAGE* prevpage;
@@ -695,7 +692,7 @@ static void DelRegion()
 		}
 		else
 		{
-			FreePage = nextpage;
+			gBootstrapGlobals.FreePage = nextpage;
 		}
 
 		if (nextpage != NULL)
