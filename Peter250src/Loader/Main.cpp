@@ -220,7 +220,6 @@ _PVFV	__xc_z[] = { NULL };
 // globální proměnné
 
 CString		CommandLine;				// příkazový řádek
-OSVERSIONINFO	OSVersionInfo;			// informace o systému
 HINSTANCE	hInstance = NULL;			// instance programu
 int			ScreenWidth;				// šířka klientské oblasti displeje (též v režimu DirectDraw)
 int			ScreenHeight;				// výška klientské oblasti displeje (též v režimu DirectDraw)
@@ -513,8 +512,8 @@ void WinMainCRTStartup()
 {
 	// save the system version
 	gBootstrapGlobals.VerzeOS = (int)::GetVersion();
-	OSVersionInfo.dwOSVersionInfoSize = sizeof(OSVERSIONINFO);
-	::GetVersionEx(&OSVersionInfo);
+	gBootstrapGlobals.OSVersionInfo.dwOSVersionInfoSize = sizeof(OSVERSIONINFO);
+	::GetVersionEx(&gBootstrapGlobals.OSVersionInfo);
 
 // handle instance programu
 	hInstance = ::GetModuleHandle(NULL);
@@ -610,10 +609,10 @@ ACPSET:
 		InitLang(JazykDef);
 	}
 
-// inicializace funkce GetDiskFreeSpaceEx pro OSR2
-	if (((OSVersionInfo.dwPlatformId == VER_PLATFORM_WIN32_WINDOWS) &&
-		(LOWORD(OSVersionInfo.dwBuildNumber) > 1000)) ||
-		(OSVersionInfo.dwPlatformId == VER_PLATFORM_WIN32_NT))
+	// resolve GetDiskFreeSpaceEx on Windows 95 OSR2 and later, or Windows NT
+	if (((gBootstrapGlobals.OSVersionInfo.dwPlatformId == VER_PLATFORM_WIN32_WINDOWS) &&
+		(LOWORD(gBootstrapGlobals.OSVersionInfo.dwBuildNumber) > 1000)) ||
+		(gBootstrapGlobals.OSVersionInfo.dwPlatformId == VER_PLATFORM_WIN32_NT))
 	{
 		KernLibrary = ::LoadLibrary(_T("KERNEL32.DLL"));
 

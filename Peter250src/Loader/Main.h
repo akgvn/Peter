@@ -176,7 +176,6 @@ extern	CBuf		PetBuf;				// buffer dat programu
 extern	char		DATAsize[];			// buffer importů od překladače
 
 extern	CString		CommandLine;		// příkazový řádek
-extern	OSVERSIONINFO	OSVersionInfo;	// informace o systému
 extern	HINSTANCE	hInstance;			// instance programu
 extern	int			ScreenWidth;		// šířka klientské oblasti displeje (též v režimu DirectDraw)
 extern	int			ScreenHeight;		// výška klientské oblasti displeje (též v režimu DirectDraw)

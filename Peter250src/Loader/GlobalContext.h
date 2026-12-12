@@ -1,5 +1,7 @@
 #pragma once
 
+#include <windows.h>
+
 // The following types exist because there's a LOT of globals laying around in the Peter
 // source code. The idea for these is... we collect all the globals in these context
 // structures & we'll have only one global singleton for everything that was scattered
@@ -10,6 +12,7 @@
 struct BootstrapGlobals
 {
 	int VerzeOS; // system version
+	OSVERSIONINFO OSVersionInfo; // detailed Windows version information
 };
 
 extern BootstrapGlobals gBootstrapGlobals;
